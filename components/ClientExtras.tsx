@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect } from "react";
 
 const BootTerminal = dynamic(
   () => import("./BootTerminal").then((m) => m.BootTerminal),
@@ -19,9 +20,35 @@ const FootnotePopover = dynamic(
   { ssr: false }
 );
 
+/** Mounts a 2px reading-progress bar at the top of the page. */
+function ReadingProgress() {
+  useEffect(() => {
+    const bar = document.createElement("div");
+    bar.id = "reading-bar";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.prepend(bar);
+
+    function onScroll() {
+      const scrolled = window.scrollY;
+      const total =
+        document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = total > 0 ? `${(scrolled / total) * 100}%` : "0%";
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      bar.remove();
+    };
+  }, []);
+
+  return null;
+}
+
 export function ClientExtras() {
   return (
     <>
+      <ReadingProgress />
       <FootnotePopover />
       <BootTerminal />
       <AskPaper />

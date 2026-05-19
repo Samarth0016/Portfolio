@@ -51,7 +51,8 @@ html, body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 18px;
+  /* Fluid base type: 15px on narrow → 18px on wide */
+  font-size: clamp(15px, 2.4vw, 18px);
   line-height: 1.55;
   font-feature-settings: "kern", "liga", "onum";
   -webkit-font-smoothing: antialiased;
@@ -200,7 +201,7 @@ a:hover { text-decoration: underline; }
 .paper-title {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 44px;
+  font-size: clamp(1.6rem, 6vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -0.01em;
   margin: 0 0 18px;
@@ -209,7 +210,7 @@ a:hover { text-decoration: underline; }
 .paper-subtitle {
   font-style: italic;
   font-weight: 400;
-  font-size: 22px;
+  font-size: clamp(1rem, 3.5vw, 1.375rem);
   color: var(--ink-soft);
   margin: 0 0 28px;
   text-wrap: balance;
@@ -308,17 +309,32 @@ a:hover { text-decoration: underline; }
   font-size: 14px;
   font-style: italic;
   color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
 }
-.keywords strong { font-style: normal; color: var(--ink); font-weight: 600; }
+.keywords strong {
+  font-style: normal;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
 .keywords code {
   font-family: var(--mono);
   font-size: 12px;
   font-style: normal;
-  padding: 1px 5px;
+  padding: 2px 7px;
   background: var(--paper);
   border: 0.5px solid var(--rule);
   border-radius: 2px;
-  margin: 0 2px;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+.keywords code:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  cursor: default;
 }
 
 /* ====================== Sections ====================== */
@@ -331,7 +347,7 @@ a:hover { text-decoration: underline; }
 }
 h2.sec {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: clamp(1.2rem, 4vw, 1.625rem);
   font-weight: 600;
   margin: 48px 0 16px;
   letter-spacing: -0.005em;
@@ -339,7 +355,7 @@ h2.sec {
 }
 h3.subsec {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
   font-weight: 600;
   font-style: italic;
   margin: 32px 0 12px;
@@ -347,7 +363,7 @@ h3.subsec {
 }
 h4.subsubsec {
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: clamp(0.95rem, 2.5vw, 1.0625rem);
   font-weight: 600;
   margin: 24px 0 8px;
   color: var(--ink);
@@ -503,7 +519,7 @@ p.first-para::first-letter {
 /* ====================== Code / pseudocode ====================== */
 .codebox {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: clamp(0.7rem, 1.8vw, 0.78rem);
   line-height: 1.6;
   background: var(--paper-tint);
   border: 0.5px solid var(--rule);
@@ -511,8 +527,26 @@ p.first-para::first-letter {
   padding: 18px 20px;
   margin: 24px 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   position: relative;
+  /* Frosted right-edge scroll indicator */
 }
+.codebox::after {
+  content: "";
+  position: sticky;
+  right: 0;
+  top: 0;
+  display: block;
+  width: 32px;
+  height: 100%;
+  margin-top: -100%;
+  background: linear-gradient(to left, var(--paper-tint) 20%, transparent);
+  pointer-events: none;
+  float: right;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.codebox:hover::after { opacity: 1; }
 .codebox .keyword { color: var(--red); font-weight: 600; }
 .codebox .var { color: var(--accent); }
 .codebox .comment { color: var(--ink-faint); font-style: italic; }
@@ -531,6 +565,18 @@ p.first-para::first-letter {
 .codebox pre {
   margin: 0;
   font-family: inherit;
+  white-space: pre;
+}
+/* Line highlight on tap/hover */
+.codebox pre > span {
+  display: inline;
+  border-radius: 1px;
+  padding: 0 2px;
+  transition: background 0.15s;
+  cursor: default;
+}
+.codebox pre > span:hover {
+  background: var(--accent-soft);
 }
 
 /* ====================== Tables ====================== */
@@ -878,12 +924,462 @@ hr.rule {
   border-radius: 50%;
 }
 
-/* responsive */
+/* ====================== Reading Progress Bar ====================== */
+#reading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.1s linear;
+  border-radius: 0 1px 1px 0;
+}
+
+/* ====================== Figure 1 — Horizontal Scroll ====================== */
+.rag-figure-scroll-wrap {
+  position: relative;
+}
+.swipe-hint {
+  display: none; /* shown on mobile only */
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-top: 6px;
+  animation: fade-hint 3s 0.5s forwards;
+  opacity: 1;
+}
+@keyframes fade-hint {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ====================== Inline Margin Accordion (mobile) ====================== */
+.inline-margin-notes {
+  display: none; /* shown on mobile */
+  margin: 32px 0;
+  border-top: 0.5px solid var(--rule);
+}
+details.mn-accordion {
+  border-bottom: 0.5px solid var(--rule);
+}
+details.mn-accordion[open] summary.mn-accordion-trigger {
+  color: var(--accent);
+}
+summary.mn-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  gap: 8px;
+}
+summary.mn-accordion-trigger::-webkit-details-marker { display: none; }
+summary.mn-accordion-trigger::after {
+  content: "▾";
+  font-size: 12px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+details.mn-accordion[open] summary.mn-accordion-trigger::after {
+  transform: rotate(-180deg);
+}
+.mn-accordion-body {
+  padding: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  line-height: 1.6;
+  border-left: 1px solid var(--rule);
+  padding-left: 12px;
+  margin-bottom: 4px;
+  animation: fade 0.2s ease;
+}
+
+/* ====================== Mobile Bottom Tab Bar ====================== */
+.mobile-tab-bar {
+  display: none; /* shown on mobile */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  /* iOS safe area */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mobile-tab-bar-inner {
+  display: flex;
+  align-items: stretch;
+  height: 58px;
+}
+.mobile-tab-bar a,
+.mobile-tab-bar button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--ink-faint);
+  background: none;
+  border: none;
+  border-right: 0.5px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  padding: 8px 4px;
+  position: relative;
+  transition: color 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-tab-bar a:last-child,
+.mobile-tab-bar button:last-child { border-right: none; }
+.mobile-tab-bar a:active,
+.mobile-tab-bar button:active { background: var(--accent-soft); }
+.mobile-tab-bar a.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.mobile-tab-bar a.active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 0 0 2px 2px;
+}
+.mobile-tab-bar .tab-icon {
+  font-size: 17px;
+  line-height: 1;
+  font-style: normal;
+}
+.mobile-tab-bar .tab-label {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ====================== TOC Floating Pill + Overlay ====================== */
+.toc-pill {
+  /* Hidden by default; shown on mobile only */
+  position: fixed;
+  top: 58px;
+  right: 14px;
+  z-index: 25;
+  border: 0.5px solid var(--rule);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  display: none;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+  transition: border-color 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.toc-pill:hover { color: var(--ink); border-color: var(--ink); }
+.toc-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 24;
+  pointer-events: none;
+}
+.toc-overlay.open {
+  pointer-events: auto;
+}
+.toc-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.toc-overlay.open .toc-overlay-backdrop { opacity: 1; }
+.toc-overlay-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  border-bottom: 0.5px solid var(--rule);
+  padding: 56px 24px 20px;
+  transform: translateY(-100%);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.toc-overlay.open .toc-overlay-panel {
+  transform: translateY(0);
+}
+.toc-overlay-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.toc-overlay ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.toc-overlay ol li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink);
+  border-bottom: 0.5px solid var(--rule);
+  text-decoration: none;
+}
+.toc-overlay ol li a:hover { color: var(--accent); }
+.toc-overlay .toc-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  min-width: 20px;
+}
+
+/* ====================== References Collapse (mobile) ====================== */
+/* On desktop: always open, hide the summary toggle */
+.refs-collapse > summary {
+  display: none;
+}
+/* On mobile (768px): show the toggle, close by default */
+@media (max-width: 768px) {
+  .refs-collapse > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    border-top: 0.5px solid var(--rule);
+    margin-top: 8px;
+  }
+  .refs-collapse > summary::-webkit-details-marker { display: none; }
+  .refs-collapse > summary::after {
+    content: "\2193 Show";
+    color: var(--accent);
+    font-size: 10px;
+  }
+  .refs-collapse[open] > summary::after {
+    content: "\2191 Hide";
+  }
+  /* Remove open attr forcing (handled by JS-free mobile default: closed) */
+  .refs-collapse[open] > ol {
+    display: block;
+  }
+  .refs-collapse:not([open]) > ol {
+    display: none;
+  }
+}
+
+/* ====================== responsive ====================== */
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; }
   .col-margin { display: none; }
-  .paper-title { font-size: 34px; }
   .page { padding: 48px 22px 80px; }
+}
+
+@media (max-width: 768px) {
+  /* Body padding for fixed bottom tab bar (58px bar + safe area buffer) */
+  .page { padding-bottom: 80px; }
+
+  /* Show mobile tab bar, hide desktop nav */
+  .mobile-tab-bar { display: block; }
+  .mobile-tab-bar .mobile-tab-bar-inner { display: flex; }
+  .preprint-nav { display: none; }
+  .preprint-bar-inner {
+    padding: 8px 16px;
+    justify-content: center;
+  }
+
+  /* Show margin accordion, hide sticky margin */
+  .inline-margin-notes { display: block; }
+
+  /* Show swipe hint on figure */
+  .swipe-hint { display: block; }
+
+  /* Figure frame: switch from flex-centering to block so scroll works */
+  .figure-frame {
+    display: block;
+    padding: 20px 0 0;
+    overflow: hidden;
+  }
+
+  /* Scroll wrapper: must be constrained width to actually scroll */
+  .rag-figure-scroll-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 16px 16px;
+    box-sizing: border-box;
+    cursor: grab;
+  }
+  .rag-figure-scroll-wrap svg {
+    min-width: 580px;
+    display: block;
+  }
+
+  /* Code blocks: cap width and ensure horizontal scroll works */
+  .codebox {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .codebox pre {
+    white-space: pre;
+    min-width: min-content;
+  }
+
+  /* Equations: allow horizontal scroll on very small screens */
+  .equation {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  /* TOC: hide inline, show pill */
+  .toc { display: none; }
+  .toc-pill { display: flex; }
+  .toc-overlay { display: block; }
+
+  /* Refs: collapse by default on mobile */
+  .refs-collapse { display: block; }
+
+  /* Affiliations: stack on mobile */
+  .affiliations .aff-sep { display: none; }
+  .affiliations .aff-br { display: inline; }
+
+  /* Abstract padding */
+  .abstract { padding: 22px 18px; }
+
+  /* Author row: stack portrait + info */
+  .author-top-row { gap: 14px; }
+  .author-glyph { width: 64px; height: 64px; }
+
+  /* Author meta badges: wrap */
+  .author-meta { gap: 8px; }
+  .meta-badge { font-size: 10px; }
+
+  /* Equation: allow wrapping */
+  .equation { flex-wrap: wrap; gap: 12px; font-size: 16px; }
+
+  /* Footer: stack */
+  .page-footer { flex-direction: column; gap: 4px; }
+
+  /* Table → Card layout */
+  table.paper-table,
+  table.paper-table thead,
+  table.paper-table tbody,
+  table.paper-table th,
+  table.paper-table td,
+  table.paper-table tr,
+  table.paper-table caption {
+    display: block;
+  }
+  table.paper-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  table.paper-table tr {
+    border: 0.5px solid var(--rule);
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    background: var(--paper-tint);
+    border-radius: 2px;
+  }
+  table.paper-table td {
+    border: none !important;
+    padding: 4px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+  }
+  table.paper-table td::before {
+    content: attr(data-label);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    min-width: 60px;
+    flex-shrink: 0;
+  }
+  table.paper-table td:first-child {
+    font-size: 15px;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 0.5px dashed var(--rule) !important;
+    margin-bottom: 6px;
+  }
+  table.paper-table td:first-child::before { display: none; }
+  /* Caption: full-width readable block below the cards */
+  table.paper-table caption {
+    width: 100%;
+    text-align: left;
+    margin-top: 8px;
+    padding: 10px 4px 0;
+    border-top: 0.5px solid var(--rule);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 420px) {
+  .paper-title { font-size: clamp(1.35rem, 8vw, 1.6rem); }
+  .abstract { padding: 18px 14px; }
+  .page { padding-left: 14px; padding-right: 14px; }
+  .preprint-bar-inner { padding: 8px 12px; }
+  .author-glyph { width: 56px; height: 56px; }
 }
 
 /* ============================================================
@@ -1196,6 +1692,17 @@ body.reviewers-on .rev-insert {
 }
 
 @media (max-width: 720px) {
-  .ask-panel { right: 8px; bottom: 8px; width: calc(100vw - 16px); }
+  /* Raise ask-panel above the 58px tab bar */
+  .ask-panel {
+    right: 8px;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px) + 8px);
+    width: calc(100vw - 16px);
+  }
+  /* Raise the FAB above the tab bar */
+  .ask-fab {
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px) + 12px);
+    right: 12px;
+  }
   .reviewer-toggle { display: none; }
 }
+

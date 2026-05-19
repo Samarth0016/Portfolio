@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 type StageKey = "query" | "hyde" | "embed" | "retr" | "rrf" | "llm";
 
@@ -19,11 +19,18 @@ const STAGES: Record<StageKey, string> = {
     "Stage [5] — Generation with citations. Streams tokens via SSE, each carrying a back-pointer to its source span.",
 };
 
-const DEFAULT_HINT = "hover any stage to inspect ↑";
+const DESKTOP_HINT = "hover any stage to inspect ↑";
+const MOBILE_HINT = "tap any stage to inspect ↑";
 
 export function RagFigure() {
-  const [hint, setHint] = useState(DEFAULT_HINT);
+  const [hint, setHint] = useState(DESKTOP_HINT);
   const [active, setActive] = useState<StageKey | null>(null);
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    // Detect touch capability once on mount
+    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
 
   function opacity(k: StageKey) {
     if (active === null) return 1;
@@ -33,12 +40,28 @@ export function RagFigure() {
   function bind(k: StageKey) {
     return {
       onMouseEnter: () => {
+        if (!isTouch) {
+          setHint(STAGES[k]);
+          setActive(k);
+        }
+      },
+      onMouseLeave: () => {
+        if (!isTouch) {
+          setHint(DESKTOP_HINT);
+          setActive(null);
+        }
+      },
+      onTouchStart: (e: React.TouchEvent) => {
+        e.preventDefault();
         setHint(STAGES[k]);
         setActive(k);
       },
-      onMouseLeave: () => {
-        setHint(DEFAULT_HINT);
-        setActive(null);
+      onTouchEnd: () => {
+        // Keep the hint visible for 2s then reset
+        setTimeout(() => {
+          setHint(MOBILE_HINT);
+          setActive(null);
+        }, 2000);
       },
       style: { cursor: "pointer" } as React.CSSProperties,
     };
@@ -129,7 +152,7 @@ export function RagFigure() {
 
       {/* Hint line */}
       <text x="320" y="240" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="10" fill="currentColor" opacity="0.55">
-        {hint}
+        {isTouch ? MOBILE_HINT : hint}
       </text>
     </svg>
   );

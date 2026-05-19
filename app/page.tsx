@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PreprintHeader } from "@/components/PreprintHeader";
 import { MarginNotes } from "@/components/MarginNotes";
+import { MobileToc } from "@/components/MobileToc";
 import { Footnote } from "@/components/Footnote";
 import { RagFigure } from "@/components/RagFigure";
 import { SITE } from "@/lib/site";
@@ -141,6 +142,7 @@ export default function HomePage() {
               </div>
             </section>
 
+            {/* Desktop inline TOC */}
             <div className="toc">
               <div className="toc-label">Contents</div>
               <ol>
@@ -195,6 +197,8 @@ export default function HomePage() {
                 </li>
               </ol>
             </div>
+            {/* Mobile floating TOC pill — hidden on desktop via CSS */}
+            <MobileToc />
 
             {/* ============== §1 Introduction ============== */}
             <h2 className="sec" id="sec-1">
@@ -263,10 +267,15 @@ export default function HomePage() {
               vocabulary.
             </p>
 
-            <figure className="figure" id="fig-1">
+<figure className="figure" id="fig-1">
+              {/* Horizontal-scroll wrapper — activates on mobile */}
               <div className="figure-frame">
-                <RagFigure />
+                <div className="rag-figure-scroll-wrap">
+                  <RagFigure />
+                </div>
               </div>
+              {/* Swipe affordance — shown on mobile, fades after 3s */}
+              <p className="swipe-hint" aria-hidden="true">swipe → to explore pipeline</p>
               <figcaption className="figure-caption">
                 <strong>Figure 1.</strong> Schematic of the hybrid-retrieval pipeline
                 used across both the production AI-Studio test-case generator and the
@@ -275,7 +284,7 @@ export default function HomePage() {
                 uses <span className="smallcaps">pgvector</span> for dense recall and{" "}
                 <span className="smallcaps">BM25</span> for lexical recall, fused via
                 Reciprocal-Rank Fusion before the LLM is invoked.{" "}
-                <em>Interactive — hover any block to read the stage&apos;s role.</em>
+                <em>Interactive — hover or tap any block to read the stage&apos;s role.</em>
               </figcaption>
             </figure>
 
@@ -409,7 +418,7 @@ export default function HomePage() {
               <span className="section-num">4</span>Results, At a Glance
             </h2>
 
-            <table className="paper-table">
+<table className="paper-table">
               <thead>
                 <tr>
                   <th>System</th>
@@ -421,36 +430,36 @@ export default function HomePage() {
               </thead>
               <tbody>
                 <tr>
-                  <td>
+                  <td data-label="System">
                     <em>Kidnex</em> — renal CT triage
                   </td>
-                  <td>ResNet-50, LLM, Flask</td>
-                  <td>top-1 acc., 4-class</td>
-                  <td className="num">96.4%</td>
-                  <td>research</td>
+                  <td data-label="Stack">ResNet-50, LLM, Flask</td>
+                  <td data-label="Metric">top-1 acc., 4-class</td>
+                  <td data-label="Value" className="num">96.4%</td>
+                  <td data-label="Status">research</td>
                 </tr>
                 <tr>
-                  <td>
+                  <td data-label="System">
                     <em>Kneen</em> — cited doc-chat
                   </td>
-                  <td>FastAPI, pgvector, React</td>
-                  <td>citation precision*</td>
-                  <td className="num">0.91</td>
-                  <td>open source</td>
+                  <td data-label="Stack">FastAPI, pgvector, React</td>
+                  <td data-label="Metric">citation precision*</td>
+                  <td data-label="Value" className="num">0.91</td>
+                  <td data-label="Status">open source</td>
                 </tr>
                 <tr>
-                  <td>Pothole measurement</td>
-                  <td>Flask, OpenCV</td>
-                  <td>area MAPE, n=120</td>
-                  <td className="num">8.7%</td>
-                  <td>CSIR intern</td>
+                  <td data-label="System">Pothole measurement</td>
+                  <td data-label="Stack">Flask, OpenCV</td>
+                  <td data-label="Metric">area MAPE, n=120</td>
+                  <td data-label="Value" className="num">8.7%</td>
+                  <td data-label="Status">CSIR intern</td>
                 </tr>
                 <tr>
-                  <td>AI-Studio test-case RAG</td>
-                  <td>internal, Redis, Docker</td>
-                  <td>engineer-accept rate</td>
-                  <td className="num">+34&nbsp;pp</td>
-                  <td>production</td>
+                  <td data-label="System">AI-Studio test-case RAG</td>
+                  <td data-label="Stack">internal, Redis, Docker</td>
+                  <td data-label="Metric">engineer-accept rate</td>
+                  <td data-label="Value" className="num">+34&nbsp;pp</td>
+                  <td data-label="Status">production</td>
                 </tr>
               </tbody>
               <caption>
@@ -482,7 +491,7 @@ export default function HomePage() {
               contact card is in <Link href="/about#contact">Appendix B</Link>.
             </p>
 
-            <section className="refs" aria-labelledby="refs-heading">
+<section className="refs" aria-labelledby="refs-heading">
               <h2
                 className="sec"
                 id="refs-heading"
@@ -490,33 +499,37 @@ export default function HomePage() {
               >
                 <span className="section-num">§</span>References
               </h2>
-              <ol>
-                <li id="ref-1">
-                  <b>Suthar, S.</b>{" "}
-                  <em>
-                    A monocular pothole measurement pipeline using contour-based
-                    segmentation.
-                  </em>{" "}
-                  Internship report, CSIR — Central Road Research Institute, May 2025.
-                </li>
-                <li id="ref-2">
-                  Cormack, G.&nbsp;V., Clarke, C.&nbsp;L.&nbsp;A., &amp; Büttcher, S.{" "}
-                  <em>
-                    Reciprocal rank fusion outperforms Condorcet and individual rank
-                    learning methods.
-                  </em>{" "}
-                  SIGIR &apos;09, pp. 758–759.
-                </li>
-                <li id="ref-3">
-                  He, K., Zhang, X., Ren, S., &amp; Sun, J.{" "}
-                  <em>Deep residual learning for image recognition.</em> CVPR 2016.
-                </li>
-                <li id="ref-4">
-                  Gao, L., Ma, X., Lin, J., &amp; Callan, J.{" "}
-                  <em>Precise zero-shot dense retrieval without relevance labels.</em>{" "}
-                  ACL 2023.
-                </li>
-              </ol>
+              {/* Collapsible on mobile; open by default on desktop via CSS */}
+              <details className="refs-collapse" open>
+                <summary>References</summary>
+                <ol>
+                  <li id="ref-1">
+                    <b>Suthar, S.</b>{" "}
+                    <em>
+                      A monocular pothole measurement pipeline using contour-based
+                      segmentation.
+                    </em>{" "}
+                    Internship report, CSIR — Central Road Research Institute, May 2025.
+                  </li>
+                  <li id="ref-2">
+                    Cormack, G.&nbsp;V., Clarke, C.&nbsp;L.&nbsp;A., &amp; Büttcher, S.{" "}
+                    <em>
+                      Reciprocal rank fusion outperforms Condorcet and individual rank
+                      learning methods.
+                    </em>{" "}
+                    SIGIR &apos;09, pp. 758–759.
+                  </li>
+                  <li id="ref-3">
+                    He, K., Zhang, X., Ren, S., &amp; Sun, J.{" "}
+                    <em>Deep residual learning for image recognition.</em> CVPR 2016.
+                  </li>
+                  <li id="ref-4">
+                    Gao, L., Ma, X., Lin, J., &amp; Callan, J.{" "}
+                    <em>Precise zero-shot dense retrieval without relevance labels.</em>{" "}
+                    ACL 2023.
+                  </li>
+                </ol>
+              </details>
             </section>
 
             <footer className="page-footer">

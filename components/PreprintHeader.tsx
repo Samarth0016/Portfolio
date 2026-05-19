@@ -38,39 +38,77 @@ export function PreprintHeader({ meta }: Props) {
   }
 
   return (
-    <header className="preprint-bar" role="banner">
-      <div className="preprint-bar-inner">
-        <div className="preprint-id">
-          <span className="preprint-id-badge">arXiv</span>
-          <span>arXiv:2026.0519v3&nbsp;&nbsp;{meta}</span>
+    <>
+      {/* ── Desktop preprint bar ── */}
+      <header className="preprint-bar" role="banner">
+        <div className="preprint-bar-inner">
+          <div className="preprint-id">
+            <span className="preprint-id-badge">arXiv</span>
+            <span>arXiv:2026.0519v3&nbsp;&nbsp;{meta}</span>
+          </div>
+          <nav className="preprint-nav" aria-label="Primary">
+            {NAV.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname?.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={active ? "active" : undefined}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <button
+              className="theme-toggle"
+              aria-label="Toggle theme"
+              onClick={toggleTheme}
+              type="button"
+            >
+              {theme === "dark" ? "☼ LIGHT" : "☾ DARK"}
+            </button>
+          </nav>
         </div>
-        <nav className="preprint-nav" aria-label="Primary">
-          {NAV.map((item) => {
+      </header>
+
+      {/* ── Mobile bottom tab bar — CSS shows this only at ≤768px ── */}
+      <nav className="mobile-tab-bar" aria-label="Mobile navigation">
+        <div className="mobile-tab-bar-inner">
+          {([
+            { href: "/", icon: "§", label: "Abstract" },
+            { href: "/projects", icon: "⊞", label: "Projects" },
+            { href: "/about", icon: "∿", label: "About" },
+          ] as const).map(({ href, icon, label }) => {
             const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname?.startsWith(item.href);
+              href === "/" ? pathname === "/" : pathname?.startsWith(href);
             return (
               <Link
-                key={item.href}
-                href={item.href}
+                key={href}
+                href={href}
                 className={active ? "active" : undefined}
                 aria-current={active ? "page" : undefined}
               >
-                {item.label}
+                <span className="tab-icon" aria-hidden="true">{icon}</span>
+                <span className="tab-label">{label}</span>
               </Link>
             );
           })}
           <button
-            className="theme-toggle"
-            aria-label="Toggle theme"
             onClick={toggleTheme}
+            aria-label="Toggle theme"
             type="button"
           >
-            {theme === "dark" ? "☼ LIGHT" : "☾ DARK"}
+            <span className="tab-icon" aria-hidden="true">
+              {theme === "dark" ? "☼" : "☾"}
+            </span>
+            <span className="tab-label">{theme === "dark" ? "Light" : "Dark"}</span>
           </button>
-        </nav>
-      </div>
-    </header>
+        </div>
+      </nav>
+    </>
   );
 }

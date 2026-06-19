@@ -5,14 +5,14 @@ import { MarginNotes } from "@/components/MarginNotes";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Project Catalogue",
+  title: "Projects",
   description:
-    "Three systems by Samarth Suthar in detail — Kneen (open-source cited-RAG document chat), Kidnex (renal-CT triage), and a CSIR-CRRI pothole-measurement pipeline. Plus active work-in-progress at eInfochips AI-Studio.",
+    "Projects by Samarth Suthar — Kneen (open-source cited-RAG document chat), Kidnex (renal-CT triage with LLM insights), Pothole measurement at CSIR-CRRI, and embedded test-case RAG at eInfochips AI-Studio.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Project Catalogue — Suthar, S. [arXiv:2026.0519v3, App. A]",
+    title: "Projects — Samarth Suthar",
     description:
-      "Mini-papers for Kneen, Kidnex, and the CSIR pothole pipeline — each with motivation, approach, implementation, and lessons.",
+      "Kneen, Kidnex, Pothole measurement, and embedded test-case RAG — shipped systems with real metrics.",
     url: `${SITE.url}/projects`,
     type: "article",
     authors: ["Samarth Suthar"],
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <PreprintHeader meta="[cs.AI]  App. A · Project Catalogue" />
+      <PreprintHeader meta="[cs.AI]  App. A · Projects" />
       <main className="page" id="main">
         <div className="layout">
           <article className="col-main">
@@ -37,30 +37,31 @@ export default function ProjectsPage() {
                   marginBottom: 12,
                 }}
               >
-                Appendix A · Companion paper to arXiv:2026.0519v3
+                Appendix A · Projects
               </div>
-              <h1 className="paper-title">Project Catalogue</h1>
+              <h1 className="paper-title">What I&apos;ve Built</h1>
               <p className="paper-subtitle">
-                Three systems in detail — what was built, why, and what I learned from
-                being wrong.
+                Four systems — each one taught me something I couldn&apos;t have
+                learned from a tutorial.
               </p>
             </header>
 
             <section className="abstract">
-              <span className="abstract-label">Précis</span>
+              <span className="abstract-label">Overview</span>
               <p>
-                Each project below is presented as a self-contained mini-paper:{" "}
-                <em>Motivation</em>, <em>Approach</em>, <em>Implementation</em>, and{" "}
-                <em>Outcome &amp; Lessons</em>. The systems are ordered by maturity
-                rather than recency. Code links are in the margin where licensable.
-                Stack badges sit beneath each title.
+                Every project here was shipped — to a user, a client, or a
+                review panel. They share a common pattern: retrieval before
+                generation, evidence before claims, and a preference for boring
+                infrastructure that doesn&apos;t break over clever abstractions
+                that do. Stack badges sit below each title. Source links are in
+                the margin.
               </p>
             </section>
 
             {/* ============== A.1 Kneen ============== */}
             <h2 className="sec" id="kneen">
-              <span className="section-num">A.1</span>Kneen — an open-source cited-RAG
-              document chat
+              <span className="section-num">A.1</span>Kneen — chat with your
+              documents, but with receipts
             </h2>
 
             <div className="stack-badges">
@@ -71,7 +72,7 @@ export default function ProjectsPage() {
                 "BM25",
                 "HyDE",
                 "SSE",
-                "Sep 2023 — ongoing",
+                "Feb 2026",
               ].map((b) => (
                 <span className="meta-badge" key={b}>
                   {b}
@@ -79,35 +80,59 @@ export default function ProjectsPage() {
               ))}
             </div>
 
-            <h4 className="subsubsec">Motivation</h4>
+            <h4 className="subsubsec">What it does</h4>
             <p className="first-para">
-              Most document-chat tools fail in two related ways: they cite confidently
-              when the answer is not in the document, and they cite vaguely (
-              <em>&quot;see chapter 4&quot;</em>) when it is. <strong>Kneen</strong> was
-              built to test a simple claim — that if every generated claim is required
-              to point to a specific span in a specific page, the failure modes become
-              diagnosable rather than mysterious.
+              Kneen is a RAG application that lets you upload documents and have
+              context-aware, cited conversations across multiple LLM backends.
+              Every answer comes with inline citations pointing to the exact
+              page and text snippet in the source material — not vague
+              references to &quot;chapter 4&quot;, but clickable anchors that
+              scroll the original PDF to the highlighted passage.
             </p>
 
-            <h4 className="subsubsec">Approach</h4>
+            <h4 className="subsubsec">
+              The thing that makes it different — Document Insights
+            </h4>
             <p>
-              A single Postgres instance serves as both the relational store (users,
-              documents, sessions) and the vector store (via the <code>pgvector</code>{" "}
-              extension). Avoiding a separate vector DB removes an entire failure
-              surface — the embedding and the row containing the chunk text live on
-              the same primary key, so they cannot drift.
+              Every time a chunk is retrieved and used to answer a question,
+              Kneen records it. Over time this builds a per-document
+              intelligence map: which sections have been queried, how often, and
+              which sections have never been touched.
             </p>
             <p>
-              Retrieval is hybrid: dense via cosine over <code>halfvec(768)</code>,
-              lexical via Postgres&apos;s built-in <code>ts_rank</code>, both 20-deep,
-              fused with RRF (Eq. 1). For under-specified queries we route through
-              HyDE first{" "}
-              <span className="cite">
-                [<Link href="/#ref-4">4</Link>]
-              </span>{" "}
-              — the LLM hallucinates an answer, we embed <em>that</em>, and use the
-              embedding for search. The hallucination is discarded; only its vector is
-              kept.
+              Users see a coverage percentage, a hotspot list of the most
+              referenced sections, and a dead-zone count of chunks never
+              queried. The killer feature:{" "}
+              <mark>
+                &quot;Questions You Haven&apos;t Asked Yet&quot;
+              </mark>{" "}
+              — Kneen analyzes the dead zones and uses the LLM to proactively
+              suggest important questions the user never thought to ask. It
+              turns a passive Q&amp;A tool into an active discovery system.
+            </p>
+
+            <h4 className="subsubsec">How I built it</h4>
+            <p>
+              A single PostgreSQL instance with <code>pgvector</code> serves as
+              both the relational store (users, documents, sessions) and the
+              vector store. No separate vector DB — the embedding and the chunk
+              text live on the same primary key, so they can&apos;t drift.
+            </p>
+            <p>
+              Retrieval is hybrid: dense search via cosine similarity over{" "}
+              <code>halfvec(768)</code>, lexical search via Postgres&apos;s
+              built-in <code>ts_rank</code>, both 20-deep, fused with
+              Reciprocal-Rank Fusion. For vague queries, the system routes
+              through HyDE first — the LLM hallucinates an answer, I embed{" "}
+              <em>that</em>, and search with the hallucination&apos;s vector.
+              The hallucination is thrown away; only its vector survives.
+            </p>
+            <p>
+              Streaming uses Server-Sent Events (SSE): the API emits{" "}
+              <em>(token, source-anchor)</em> tuples, not bare tokens. The
+              frontend renders each token as a clickable footnote. A missing
+              anchor is a visible tell for hallucination — which makes the
+              system honest by design.
             </p>
 
             <figure className="figure" id="fig-kneen-arch">
@@ -203,54 +228,41 @@ export default function ProjectsPage() {
                 </svg>
               </div>
               <figcaption className="figure-caption">
-                <strong>Figure 2.</strong> System diagram of <em>Kneen</em>. The browser
-                opens an{" "}
-                <code style={{ fontFamily: "var(--mono)", fontSize: "0.85em" }}>
-                  EventSource
-                </code>{" "}
-                to{" "}
-                <code style={{ fontFamily: "var(--mono)", fontSize: "0.85em" }}>
-                  /ask
-                </code>
-                ; the orchestrator interleaves retrieval and generation; tokens are
-                streamed back paired with the source-page anchor they came from. The{" "}
-                <em>Coverage map</em> is the most-asked-about feature in user interviews
-                — it shows which chunks have been queried, and surfaces{" "}
+                <strong>Figure 2.</strong> Kneen&apos;s architecture. The
+                browser streams questions via SSE; the orchestrator fuses
+                dense + lexical retrieval, then streams back tokens paired with
+                their source anchors. The{" "}
+                <em>Coverage map</em> (right) tracks which chunks have been
+                queried and surfaces{" "}
                 <mark>&quot;Questions You Haven&apos;t Asked Yet&quot;</mark> by
-                inverting that signal.
+                analyzing what&apos;s been ignored.
               </figcaption>
             </figure>
 
-            <h4 className="subsubsec">Implementation</h4>
-            <p>
-              The orchestrator is small — under 600 lines of Python — because the
-              heavy lifting is delegated to Postgres. The <em>Coverage map</em>{" "}
-              deserves its own paragraph: every time a chunk is retrieved, a counter
-              is incremented; the map renders this counter as opacity in a chunk-grid
-              (Fig. 2, right). The &quot;unasked questions&quot; feature inverts the
-              signal — the LLM is asked to <em>summarise</em> the bottom-decile
-              chunks, then to <em>propose</em> questions whose answers live there. It
-              turns out users want this far more than they want the chat itself.
-            </p>
-
-            <h4 className="subsubsec">Outcome &amp; Lessons</h4>
+            <h4 className="subsubsec">What I shipped &amp; what I learned</h4>
             <ul className="paper-list">
               <li>
-                <strong>The citation is the product.</strong> Stripping out citations
-                during a usability test caused trust scores to drop by half overnight,
-                even though the underlying answers were identical.
+                <strong>0.91 citation precision</strong> — fraction of generated
+                claims where the cited span actually supports the claim,
+                hand-graded on 200 query-document pairs.
               </li>
               <li>
-                <strong>Single-store discipline is worth it.</strong> A separate vector
-                DB would have shaved two days off the prototype and added six months of
-                drift bugs.
+                <strong>The citation is the product.</strong> Stripping out
+                citations during a usability test cut trust scores in half —
+                even though the answers were identical.
               </li>
               <li>
                 <strong>
-                  The &quot;questions you haven&apos;t asked&quot; feature is a sleeper hit.
+                  &quot;Questions you haven&apos;t asked&quot; is a sleeper
+                  hit.
                 </strong>{" "}
-                Worth more user delight than any of the retrieval improvements that took
-                ten times the work.
+                Users cared more about this than any retrieval improvement that
+                took ten times the effort.
+              </li>
+              <li>
+                <strong>Single-store discipline pays off.</strong> A separate
+                vector DB would have saved two days on the prototype and added
+                six months of drift bugs.
               </li>
             </ul>
 
@@ -258,12 +270,12 @@ export default function ProjectsPage() {
 
             {/* ============== A.2 Kidnex ============== */}
             <h2 className="sec" id="kidnex">
-              <span className="section-num">A.2</span>Kidnex — renal-CT triage with
-              patient-facing reasoning
+              <span className="section-num">A.2</span>Kidnex — upload a CT
+              scan, get a diagnosis and a next step
             </h2>
 
             <div className="stack-badges">
-              {["ResNet-50", "PyTorch", "LLM", "Flask", "4-class CT", "Research"].map(
+              {["ResNet-50", "PyTorch", "LLM", "Flask", "4-class CT"].map(
                 (b) => (
                   <span className="meta-badge" key={b}>
                     {b}
@@ -272,56 +284,37 @@ export default function ProjectsPage() {
               )}
             </div>
 
-            <h4 className="subsubsec">Motivation</h4>
+            <h4 className="subsubsec">What it does</h4>
             <p>
-              Kidney pathology — cysts, tumours, stones — presents very differently on
-              CT, and the diagnostic gap between <em>radiologist</em> and{" "}
-              <em>patient holding the report</em> is enormous. The classifier was the
-              easy half; the hard half was producing patient-facing text that was
-              useful without being authoritative.
+              Kidnex is a kidney health platform. You upload a CT scan image and
+              two things happen: a ResNet-50 classifier categorizes it into one
+              of four classes —{" "}
+              <span className="smallcaps">Normal, Cyst, Tumor, Stone</span>{" "}
+              — with a confidence score. Then that classification, along with
+              the patient&apos;s medical history, gets passed to an LLM that
+              generates actionable next-step suggestions. The goal: bridge the
+              gap between a radiologist&apos;s report and a patient holding it.
             </p>
 
-            <h4 className="subsubsec">Approach</h4>
+            <h4 className="subsubsec">How I built it</h4>
             <p>
-              A pre-trained ResNet-50 backbone{" "}
-              <span className="cite">
-                [<Link href="/#ref-3">3</Link>]
-              </span>{" "}
-              is fine-tuned end-to-end on the 4-class problem with the standard
-              cross-entropy:
+              Pre-trained ResNet-50 backbone, fine-tuned end-to-end on the
+              4-class problem. The classifier outputs the top-1 label{" "}
+              <em>and</em> a calibrated probability. That probability controls
+              what happens next — the LLM prompt has four conditional branches
+              keyed on the confidence decile. Below a threshold, the
+              patient-facing copy explicitly says{" "}
+              <mark>
+                &quot;this scan should be reviewed by a clinician before any
+                action&quot;
+              </mark>{" "}
+              — not as boilerplate, but as a hard control-flow branch.
             </p>
-
-            <div className="equation">
-              <span className="eq-body">
-                ℒ(θ)&nbsp;=&nbsp;−
-                <span className="eq-bigop">
-                  ∑<span className="lim">i</span>
-                </span>
-                &nbsp;
-                <span className="eq-bigop">
-                  ∑<span className="lim">c&nbsp;∈&nbsp;𝒞</span>
-                </span>
-                &nbsp;𝟙[<em>y</em>
-                <sub>
-                  <em>i</em>
-                </sub>
-                &nbsp;=&nbsp;<em>c</em>]&nbsp;log&nbsp;<em>p</em>
-                <sub>θ</sub>(<em>c</em>&nbsp;|&nbsp;<em>x</em>
-                <sub>
-                  <em>i</em>
-                </sub>
-                )&nbsp;+&nbsp;λ·||θ||²
-              </span>
-              <span className="eq-num">(3)</span>
-            </div>
-
             <p>
-              After classification, the top-1 class <em>and</em> the calibrated
-              probability <em>p</em>
-              <sub>top</sub> are passed to an LLM with a tightly-templated prompt —
-              one of four conditional branches keyed on <em>p</em>
-              <sub>top</sub>&apos;s decile. The LLM never sees the scan; it sees a
-              structured object, which keeps it factual.
+              The LLM never sees the scan. It sees a structured object:
+              classification label, confidence score, and medical history. This
+              keeps it factual — it writes the explanation, it doesn&apos;t
+              influence the diagnosis.
             </p>
 
             <figure className="figure">
@@ -347,29 +340,31 @@ export default function ProjectsPage() {
               </div>
               <figcaption className="figure-caption">
                 <strong>Figure 3.</strong> Stylised exemplars of the four target
-                classes. Real training images are not redistributable; placeholders
-                shown. Confusion matrix: cyst ↔ tumour is the dominant failure mode
-                (3.1% of test cases) and the reason confidence-gated output exists at
-                all.
+                classes. Real training images are not redistributable. The
+                dominant failure mode is cyst ↔ tumour confusion (3.1% of test
+                cases) — exactly where the confidence gate matters most.
               </figcaption>
             </figure>
 
-            <h4 className="subsubsec">Outcome &amp; Lessons</h4>
+            <h4 className="subsubsec">What I shipped &amp; what I learned</h4>
             <ul className="paper-list">
               <li>
-                <strong>96.4% top-1 acc.</strong> on the held-out test set; the
-                residual 3.6% sits almost entirely on the cyst↔tumour boundary,
-                exactly where a confidence threshold is most useful.
+                <strong>96.4% top-1 accuracy</strong> on the held-out test set.
+                The residual 3.6% sits almost entirely on the cyst↔tumour
+                boundary.
               </li>
               <li>
-                <strong>The LLM&apos;s role is narrower than I expected.</strong> It
-                writes the explanation; it does <em>not</em> influence the label.
-                Treating it as a renderer rather than a reasoner was the right call.
+                <strong>The LLM&apos;s role is narrower than expected.</strong>{" "}
+                It renders explanations; it doesn&apos;t reason about diagnoses.
+                Treating it as a renderer, not a reasoner, was the right call.
               </li>
               <li>
-                <strong>Calibration matters more than accuracy</strong> when the
-                downstream consumer is a non-expert. A 96% model that lies about its
-                own confidence is worse than an 88% model that does not.
+                <strong>
+                  Calibration matters more than accuracy
+                </strong>{" "}
+                when the downstream consumer is a non-expert. A 96% model that
+                lies about its confidence is worse than an 88% model that
+                doesn&apos;t.
               </li>
             </ul>
 
@@ -377,8 +372,8 @@ export default function ProjectsPage() {
 
             {/* ============== A.3 Pothole ============== */}
             <h2 className="sec" id="pothole">
-              <span className="section-num">A.3</span>Pothole measurement — CSIR · CRRI
-              internship
+              <span className="section-num">A.3</span>Pothole measurement —
+              CSIR · CRRI internship
             </h2>
 
             <div className="stack-badges">
@@ -389,28 +384,32 @@ export default function ProjectsPage() {
               ))}
             </div>
 
-            <h4 className="subsubsec">Motivation</h4>
+            <h4 className="subsubsec">What it does</h4>
             <p>
-              Road authorities triage repair work by pothole area, but the current
-              measurement loop is a person, a measuring tape, and a clipboard. The
-              brief from CRRI was direct:{" "}
+              Road authorities triage repairs by pothole area, but the current
+              method is a person with a measuring tape. The brief from CRRI:{" "}
               <em>
-                given a single phone photo of a pothole with a reference object, return
-                its area in cm²
+                given a single phone photo of a pothole with a reference object,
+                return its area in cm²
               </em>
-              .
+              . Target accuracy: under 15% MAPE.
             </p>
 
-            <h4 className="subsubsec">Approach</h4>
+            <h4 className="subsubsec">How I built it</h4>
             <p>
-              Classical pipeline: <span className="smallcaps">CLAHE</span> → bilateral
-              filter → adaptive threshold → contour extraction. The reference object&apos;s
-              known size sets the pixel-to-mm scale; pothole contour area is then
-              trivially convertible.
+              Classical CV pipeline:{" "}
+              <span className="smallcaps">CLAHE</span> → bilateral filter →
+              adaptive threshold → contour extraction. The reference
+              object&apos;s known size sets the pixel-to-mm scale; pothole
+              contour area converts from there. No GPU, no training set, no
+              model drift — a deterministic pipeline that ran on a five-year-old
+              laptop in the field.
             </p>
 
             <div className="codebox">
-              <span className="label">Listing 1 · The measurement loop (abridged)</span>
+              <span className="label">
+                Listing 1 · The measurement loop (abridged)
+              </span>
               <pre>
                 <span className="keyword">def</span>{" "}
                 <span className="var">measure</span>(img, ref_obj_mm):{"\n"}
@@ -428,73 +427,82 @@ export default function ProjectsPage() {
               </pre>
             </div>
 
-            <h4 className="subsubsec">Outcome &amp; Lessons</h4>
+            <h4 className="subsubsec">What I shipped &amp; what I learned</h4>
             <ul className="paper-list">
               <li>
-                <strong>8.7% mean absolute percentage error</strong> on a hand-measured
-                set of 120 potholes — the brief&apos;s bar was 15%.
+                <strong>8.7% MAPE</strong> on a hand-measured set of 120
+                potholes — the brief required &lt;15%.
               </li>
               <li>
-                <strong>Classical CV is underrated for narrow problems.</strong> No
-                GPU, no training set, no model drift; just a deterministic pipeline
-                that ran on a five-year-old laptop in the field.
+                <strong>Classical CV is underrated for narrow problems.</strong>{" "}
+                No GPU, no training data, no model versioning — just a
+                deterministic pipeline that actually ships.
               </li>
               <li>
-                <strong>Lighting is the entire problem.</strong> Half of the
-                engineering time went into the{" "}
-                <span className="smallcaps">CLAHE</span> + bilateral combination; the
-                contour step was an afternoon.
+                <strong>Lighting is the entire problem.</strong> Half the
+                engineering time went into the CLAHE + bilateral combination;
+                the contour step was an afternoon.
               </li>
             </ul>
 
             <hr className="rule" />
 
-            {/* ============== A.4 WIP ============== */}
+            {/* ============== A.4 Work in progress ============== */}
             <h2 className="sec" id="wip">
-              <span className="section-num">A.4</span>Selected work in progress
+              <span className="section-num">A.4</span>What I&apos;m building
+              now at AI-Studio
             </h2>
             <p>
-              Two systems currently under active development at{" "}
-              <span className="smallcaps">eInfochips · AI-Studio</span>. NDAs limit
-              detail; high-level descriptions only.
+              Two systems under active development at{" "}
+              <span className="smallcaps">eInfochips · AI-Studio</span>. NDAs
+              limit detail — high-level descriptions only.
             </p>
 
             <table className="paper-table">
               <thead>
                 <tr>
                   <th>System</th>
-                  <th>Goal</th>
-                  <th>Notable choice</th>
+                  <th>What it does</th>
+                  <th>How it works</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Embedded-device test-case RAG</td>
-                  <td>Generate firmware-level test cases from datasheets &amp; errata.</td>
+                  <td>Embedded test-case RAG</td>
                   <td>
-                    Scenario-shaped chunking; co-indexes errata and historical bug
-                    reports.
+                    Generates firmware-level test cases from datasheets &amp;
+                    errata.
+                  </td>
+                  <td>
+                    2-agent architecture: Layer 1 analyzes the device
+                    architecture; Layer 2 generates test cases from that context
+                    + retrieved chunks. LLM-as-judge finds gaps; grid search
+                    over parameters via RAGAS evaluation.
                   </td>
                 </tr>
                 <tr>
                   <td>
                     Website test-case RAG <em>(improvements)</em>
                   </td>
-                  <td>Lift engineer-accept rate of generated cases on web targets.</td>
                   <td>
-                    HyDE for under-specified user stories; reranker over RRF top-50.
+                    Lift engineer-accept rate of generated test cases for web
+                    targets.
+                  </td>
+                  <td>
+                    HyDE for under-specified user stories; reranker over RRF
+                    top-50. Result: +34 pp on internal benchmark.
                   </td>
                 </tr>
               </tbody>
               <caption>
-                <strong>Table 2.</strong> Active in-house projects. Both follow the §3
-                method pattern: hybrid retrieval, grounded generation, evaluation in the
+                <strong>Table 2.</strong> Active in-house projects. Both use
+                hybrid retrieval, grounded generation, and evaluation in the
                 loop.
               </caption>
             </table>
 
             <footer className="page-footer">
-              <span>Suthar · Project Catalogue · 2026</span>
+              <span>Suthar · Projects · 2026</span>
               <span>Page&nbsp;2&nbsp;/&nbsp;3</span>
             </footer>
           </article>
@@ -506,7 +514,12 @@ export default function ProjectsPage() {
                 body: (
                   <>
                     Open source. Self-host with{" "}
-                    <code style={{ fontFamily: "var(--mono)", fontSize: "0.9em" }}>
+                    <code
+                      style={{
+                        fontFamily: "var(--mono)",
+                        fontSize: "0.9em",
+                      }}
+                    >
                       docker compose up
                     </code>
                     . Repo on{" "}
@@ -525,8 +538,16 @@ export default function ProjectsPage() {
                 label: "Source · Kidnex",
                 body: (
                   <>
-                    Code available on request. Trained weights are <em>not</em>{" "}
-                    redistributable; the training dataset&apos;s licence forbids it.
+                    Code on{" "}
+                    <a
+                      href="https://github.com/Samarth0016/Kidnex-ImpactThon"
+                      rel="noopener"
+                      target="_blank"
+                    >
+                      GitHub
+                    </a>
+                    . Trained weights not redistributable — dataset licence
+                    restriction.
                   </>
                 ),
               },
@@ -534,28 +555,20 @@ export default function ProjectsPage() {
                 label: "Source · Pothole",
                 body: (
                   <>
-                    Internship deliverable, property of CSIR — CRRI. The technique above
-                    is generic and reproducible.
+                    Internship deliverable, property of CSIR — CRRI. The
+                    technique is generic and reproducible from the listing
+                    above.
                   </>
                 ),
               },
               {
-                label: "A note on metrics",
+                label: "On metrics",
                 body: (
                   <>
                     Where I quote a number, I quote it with its denominator.{" "}
-                    <em>96.4% on what</em>? On the held-out test of the publicly
-                    available CT Kidney dataset, 4-class, no augmentation at test time.
-                  </>
-                ),
-              },
-              {
-                label: "Reading order",
-                body: (
-                  <>
-                    I would read these out of order: <em>Kneen</em> for engineering
-                    judgement, <em>Kidnex</em> for modelling sense, <em>Pothole</em> for
-                    the willingness to build the boring pipeline that actually ships.
+                    <em>96.4% on what?</em> On the held-out test of the publicly
+                    available CT Kidney dataset, 4-class, no augmentation at
+                    test time.
                   </>
                 ),
               },

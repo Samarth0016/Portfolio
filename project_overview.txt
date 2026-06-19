@@ -1,0 +1,17 @@
+projects
+
+1.Embedded devices test case generation.
+	Imoroved accuracy of it by using judge by LLM to find gaps and 2 Agents architecture.
+	layer1: anlalyse the architecture of device for which test cases needs to be generated.
+	layer2: create test case from context of layer 1 and retrived chunked to generate dat.
+	used a pipeline similar to grid search and judge by LLM to found best parameters.
+
+2.Kneen:
+	kneen is a RAG with this unique feature:
+	The Unique Feature — Document Insights
+	Document Insights is what separates Kneen from every other chat-with-document tool. Every time a chunk is retrieved and used to answer a question, Kneen records it. Over time this builds a per-document intelligence map showing which sections have been queried, how often, and which sections have never been touched.
+	Users see a coverage percentage, a hotspot list of the most referenced sections, and a dead zone count of chunks never queried. Most importantly, the "Questions You Haven't Asked Yet" feature analyzes the dead zones and uses the LLM to proactively suggest important questions the user has never thought to ask — turning a passive Q&A tool into an active learning and discovery system.
+	
+3.Kidnex:
+	kidnex was the health plateform on which we upload a CT Scan image 1. A classifiers(RESNET-50) into one of 4  classes NORMAL CYST TUMOR STONE with it's confidence score. then 2. this datat is passesd to LLM with medical history of user. so, the LLM would give suggestion on what should do next. and used to keep track of health of kidney.
+

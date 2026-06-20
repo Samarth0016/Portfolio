@@ -12,7 +12,7 @@ type Props = {
 const NAV = [
   { href: "/", label: "Abstract" },
   { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About / Appendix" },
+  { href: "/about", label: "About / Contact Me" },
 ] as const;
 
 export function PreprintHeader({ meta }: Props) {
@@ -27,25 +27,42 @@ export function PreprintHeader({ meta }: Props) {
   }, []);
 
   function toggleTheme() {
+    const html = document.documentElement;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!reduce) html.classList.add("theme-transition");
+
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
+    html.setAttribute("data-theme", next);
     try {
       localStorage.setItem("ss-theme", next);
     } catch {
       /* storage may be unavailable; theme still applies for this session */
     }
     setTheme(next);
+
+    if (!reduce) {
+      setTimeout(() => html.classList.remove("theme-transition"), 450);
+    }
   }
 
   return (
     <>
-      {/* ── Desktop preprint bar ── */}
+      {/* ── Preprint header bar ── */}
       <header className="preprint-bar" role="banner">
         <div className="preprint-bar-inner">
+          {/* Desktop: arXiv identifier */}
           <div className="preprint-id">
             <span className="preprint-id-badge">arXiv</span>
             <span>arXiv:2026.0519v3&nbsp;&nbsp;{meta}</span>
           </div>
+
+          {/* Mobile: brand name (≤768px) */}
+          <span className="mobile-brand">S. Suthar · Portfolio</span>
+
+          {/* Desktop: nav links + theme toggle */}
           <nav className="preprint-nav" aria-label="Primary">
             {NAV.map((item) => {
               const active =
@@ -72,17 +89,27 @@ export function PreprintHeader({ meta }: Props) {
               {theme === "dark" ? "☼ LIGHT" : "☾ DARK"}
             </button>
           </nav>
+
+          {/* Mobile: theme toggle (≤768px) */}
+          <button
+            className="mobile-theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            type="button"
+          >
+            {theme === "dark" ? "☼" : "☾"}
+          </button>
         </div>
       </header>
 
-      {/* ── Mobile bottom tab bar — CSS shows this only at ≤768px ── */}
+      {/* ── Mobile bottom tab bar — CSS shows only at ≤768px ── */}
       <nav className="mobile-tab-bar" aria-label="Mobile navigation">
         <div className="mobile-tab-bar-inner">
           {([
-            { href: "/", icon: "§", label: "Abstract" },
-            { href: "/projects", icon: "⊞", label: "Projects" },
-            { href: "/about", icon: "∿", label: "About" },
-          ] as const).map(({ href, icon, label }) => {
+            { href: "/", label: "Home" },
+            { href: "/projects", label: "Projects" },
+            { href: "/about", label: "About" },
+          ] as const).map(({ href, label }) => {
             const active =
               href === "/" ? pathname === "/" : pathname?.startsWith(href);
             return (
@@ -92,21 +119,10 @@ export function PreprintHeader({ meta }: Props) {
                 className={active ? "active" : undefined}
                 aria-current={active ? "page" : undefined}
               >
-                <span className="tab-icon" aria-hidden="true">{icon}</span>
-                <span className="tab-label">{label}</span>
+                {label}
               </Link>
             );
           })}
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            type="button"
-          >
-            <span className="tab-icon" aria-hidden="true">
-              {theme === "dark" ? "☼" : "☾"}
-            </span>
-            <span className="tab-label">{theme === "dark" ? "Light" : "Dark"}</span>
-          </button>
         </div>
       </nav>
     </>

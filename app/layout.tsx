@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 import { ThemeInit } from "@/components/ThemeInit";
 import { StructuredData } from "@/components/StructuredData";
 import { ClientExtras } from "@/components/ClientExtras";
+import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
 
 const crimsonPro = Crimson_Pro({
@@ -130,6 +131,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${crimsonPro.variable} ${jetbrainsMono.variable} ${inter.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body>
@@ -138,7 +140,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <StructuredData />
-        {children}
+        <PageTransition>{children}</PageTransition>
         <ClientExtras />
       </body>
     </html>

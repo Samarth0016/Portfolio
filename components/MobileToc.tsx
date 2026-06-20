@@ -6,13 +6,13 @@ export function MobileToc() {
   const [open, setOpen] = useState(false);
 
   const items = [
-    { num: "1", label: "Introduction", href: "#sec-1" },
-    { num: "2", label: "Current Research Programme", href: "#sec-2" },
-    { num: "3", label: "Methods & Recurring Patterns", href: "#sec-3" },
-    { num: "4", label: "Results, At a Glance", href: "#sec-4" },
-    { num: "5", label: "Discussion & Where I'm Headed", href: "#sec-5" },
+    { num: "1", label: "Who I Am & What I Build", href: "#sec-1" },
+    { num: "2", label: "Current Work at AI-Studio", href: "#sec-2" },
+    { num: "3", label: "Methods I Reach For", href: "#sec-3" },
+    { num: "4", label: "Results at a Glance", href: "#sec-4" },
+    { num: "5", label: "What I'm Looking For", href: "#sec-5" },
     { num: "A", label: "Project Catalogue", href: "/projects" },
-    { num: "B", label: "Appendix · CV · Contact", href: "/about" },
+    { num: "B", label: "About · Contact", href: "/about" },
   ];
 
   function close() {

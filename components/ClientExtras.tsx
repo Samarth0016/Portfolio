@@ -2,6 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
+import { ScrollReveal } from "./ScrollReveal";
+import { CustomCursor } from "./CustomCursor";
+import { TocTracker } from "./TocTracker";
+import { CiteHoverCard } from "./CiteHoverCard";
+import { KeyboardNav } from "./KeyboardNav";
 
 const BootTerminal = dynamic(
   () => import("./BootTerminal").then((m) => m.BootTerminal),
@@ -49,6 +54,11 @@ export function ClientExtras() {
   return (
     <>
       <ReadingProgress />
+      <ScrollReveal />
+      <CustomCursor />
+      <TocTracker />
+      <CiteHoverCard />
+      <KeyboardNav />
       <FootnotePopover />
       <BootTerminal />
       <AskPaper />

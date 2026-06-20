@@ -509,7 +509,7 @@ export default function HomePage() {
             </section>
 
             <footer className="page-footer">
-              <span>Suthar · Portfolio · 2026</span>
+              <span>Samarth · Portfolio · 2026</span>
               <span>Page&nbsp;1&nbsp;/&nbsp;3</span>
             </footer>
           </article>

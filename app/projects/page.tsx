@@ -296,14 +296,64 @@ export default function ProjectsPage() {
               gap between a radiologist&apos;s report and a patient holding it.
             </p>
 
-            <h4 className="subsubsec">How I built it</h4>
+            <h4 className="subsubsec">Approach</h4>
             <p>
-              Pre-trained ResNet-50 backbone, fine-tuned end-to-end on the
-              4-class problem. The classifier outputs the top-1 label{" "}
-              <em>and</em> a calibrated probability. That probability controls
-              what happens next — the LLM prompt has four conditional branches
-              keyed on the confidence decile. Below a threshold, the
-              patient-facing copy explicitly says{" "}
+              A pre-trained ResNet-50 backbone is fine-tuned end-to-end on the
+              4-class problem using the standard cross-entropy loss with L2
+              regularisation:
+            </p>
+            <div className="equation">
+              <span className="eq-body">
+                ℒ(<em>θ</em>) = −&thinsp;
+                <span className="eq-frac">
+                  <span className="num">1</span>
+                  <span className="den">
+                    <em>N</em>
+                  </span>
+                </span>
+                &thinsp;
+                <span className="eq-bigop">
+                  ∑<span className="lim"><em>i</em></span>
+                </span>
+                &thinsp;
+                <span className="eq-bigop">
+                  ∑<span className="lim"><em>c</em>&thinsp;∈&thinsp;<em>C</em></span>
+                </span>
+                &thinsp;𝟙[<em>y</em>
+                <sub>
+                  <em>i</em>
+                </sub>
+                &thinsp;=&thinsp;<em>c</em>]&thinsp;log&thinsp;<em>p</em>
+                <sub>
+                  <em>θ</em>
+                </sub>
+                (<em>c</em>&thinsp;|&thinsp;<em>x</em>
+                <sub>
+                  <em>i</em>
+                </sub>
+                )&thinsp;+&thinsp;<em>λ</em>‖<em>θ</em>‖²
+              </span>
+              <span className="eq-num">(3)</span>
+            </div>
+            <p>
+              The indicator 𝟙[<em>y</em>
+              <sub>
+                <em>i</em>
+              </sub>{" "}
+              =&thinsp;<em>c</em>] selects the true class; the L2 term keeps the
+              backbone from over-committing to the small training set. After
+              training, the model outputs a top-1 label{" "}
+              <em>and</em> a calibrated probability{" "}
+              <em>
+                p<sub>top</sub>
+              </em>
+              . That probability controls what happens next — the LLM prompt has
+              four conditional branches keyed on{" "}
+              <em>
+                p<sub>top</sub>
+              </em>
+              &apos;s decile. Below a threshold, the patient-facing copy
+              explicitly says{" "}
               <mark>
                 &quot;this scan should be reviewed by a clinician before any
                 action&quot;

@@ -139,7 +139,7 @@ export default function AboutPage() {
 
             <footer className="page-footer" style={{ marginTop: 64 }}>
               <span>Suthar · Appendix B · 2026</span>
-              <span>About</span>
+              <span>Page 3 / 3 · End of document</span>
             </footer>
           </article>
 

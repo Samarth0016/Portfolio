@@ -200,7 +200,7 @@ a:hover { text-decoration: underline; }
 
 .paper-title {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(1.6rem, 6vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -210,10 +210,12 @@ a:hover { text-decoration: underline; }
 .paper-subtitle {
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1rem, 3.5vw, 1.375rem);
+  font-size: clamp(0.95rem, 3vw, 1.2rem);
+  line-height: 1.38;
   color: var(--ink-soft);
-  margin: 0 0 28px;
+  margin: 0 0 32px;
   text-wrap: balance;
+  max-width: 52ch;
 }
 
 .authors {
@@ -1007,6 +1009,32 @@ details.mn-accordion[open] summary.mn-accordion-trigger::after {
   animation: fade 0.2s ease;
 }
 
+/* ====================== Mobile brand + theme toggle (in header) ====================== */
+.mobile-brand {
+  display: none;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.mobile-theme-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0.5px solid var(--rule);
+  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-theme-toggle:hover { border-color: var(--ink); color: var(--ink); }
+
 /* ====================== Mobile Bottom Tab Bar ====================== */
 .mobile-tab-bar {
   display: none; /* shown on mobile */
@@ -1018,71 +1046,52 @@ details.mn-accordion[open] summary.mn-accordion-trigger::after {
   background: var(--paper);
   border-top: 1px solid var(--rule);
   font-family: var(--mono);
-  /* iOS safe area */
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .mobile-tab-bar-inner {
   display: flex;
   align-items: stretch;
-  height: 58px;
+  height: 44px;
 }
-.mobile-tab-bar a,
-.mobile-tab-bar button {
+.mobile-tab-bar a {
   flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
   text-decoration: none;
   color: var(--ink-faint);
-  background: none;
-  border: none;
   border-right: 0.5px solid var(--rule);
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
-  padding: 8px 4px;
   position: relative;
   transition: color 0.15s, background 0.15s;
   -webkit-tap-highlight-color: transparent;
 }
-.mobile-tab-bar a:last-child,
-.mobile-tab-bar button:last-child { border-right: none; }
-.mobile-tab-bar a:active,
-.mobile-tab-bar button:active { background: var(--accent-soft); }
+.mobile-tab-bar a:last-child { border-right: none; }
+.mobile-tab-bar a:active { background: var(--accent-soft); }
 .mobile-tab-bar a.active {
   color: var(--accent);
-  background: var(--accent-soft);
+  font-weight: 600;
 }
 .mobile-tab-bar a.active::after {
   content: "";
   position: absolute;
   top: 0;
-  left: 15%;
-  right: 15%;
+  left: 20%;
+  right: 20%;
   height: 2px;
   background: var(--accent);
   border-radius: 0 0 2px 2px;
-}
-.mobile-tab-bar .tab-icon {
-  font-size: 17px;
-  line-height: 1;
-  font-style: normal;
-}
-.mobile-tab-bar .tab-label {
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* ====================== TOC Floating Pill + Overlay ====================== */
 .toc-pill {
   /* Hidden by default; shown on mobile only */
   position: fixed;
-  top: 58px;
+  top: 50px;
   right: 14px;
   z-index: 25;
   border: 0.5px solid var(--rule);
@@ -1225,16 +1234,19 @@ details.mn-accordion[open] summary.mn-accordion-trigger::after {
 }
 
 @media (max-width: 768px) {
-  /* Body padding for fixed bottom tab bar (58px bar + safe area buffer) */
-  .page { padding-bottom: 80px; }
+  /* Body padding for fixed bottom tab bar (44px bar + safe area buffer) */
+  .page { padding-bottom: 64px; }
 
-  /* Show mobile tab bar, hide desktop nav */
+  /* Show mobile tab bar + mobile header elements, hide desktop nav */
   .mobile-tab-bar { display: block; }
   .mobile-tab-bar .mobile-tab-bar-inner { display: flex; }
   .preprint-nav { display: none; }
+  .preprint-id { display: none; }
+  .mobile-brand { display: block; }
+  .mobile-theme-toggle { display: flex; }
   .preprint-bar-inner {
     padding: 8px 16px;
-    justify-content: center;
+    justify-content: space-between;
   }
 
   /* Show margin accordion, hide sticky margin */
@@ -1706,3 +1718,414 @@ body.reviewers-on .rev-insert {
   .reviewer-toggle { display: none; }
 }
 
+/* ============================================================
+   Micro-interactions — playful, but paper-appropriate
+   ============================================================ */
+
+html { scroll-behavior: smooth; }
+
+/* ---- Scroll reveal (added by ScrollReveal.tsx) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Hero entrance: stagger the title block on load ---- */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.paper-title,
+.paper-subtitle,
+.author-top-row {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.paper-subtitle { animation-delay: 0.08s; }
+.author-top-row { animation-delay: 0.16s; }
+
+/* ---- Animated underline on prose links ---- */
+.col-main p a,
+.abstract a,
+.figure-caption a,
+.refs a {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s;
+}
+.col-main p a:hover,
+.abstract a:hover,
+.figure-caption a:hover,
+.refs a:hover {
+  background-size: 100% 1px;
+  text-decoration: none;
+}
+
+/* ---- Heading anchor pilcrow reveal ---- */
+h2.sec,
+h3.subsec {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-num {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+h2.sec:hover .section-num { transform: translateX(3px); }
+
+/* ---- Author glyph: gentle wobble on hover ---- */
+.author-glyph {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.3s, color 0.3s;
+}
+.author-glyph:hover {
+  transform: rotate(-4deg) scale(1.04);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Meta badges: spring lift ---- */
+.meta-badge {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.meta-badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.meta-badge::before { transition: transform 0.2s, background 0.2s; }
+.meta-badge:hover::before { transform: scale(1.5); }
+
+/* ---- Keyword chips: lift + pop ---- */
+.keywords code {
+  transition: border-color 0.18s, color 0.18s, transform 0.18s,
+    background 0.18s;
+}
+.keywords code:hover {
+  transform: translateY(-2px);
+  background: var(--accent-soft);
+}
+
+/* ---- Abstract: faint hover lift ---- */
+.abstract {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.abstract:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+}
+
+/* ---- Figure: lift + caption emphasis ---- */
+.figure {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.figure:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* ---- Codebox: accent bar grows on hover ---- */
+.codebox {
+  transition: border-left-color 0.25s, box-shadow 0.3s;
+}
+.codebox:hover {
+  box-shadow: inset 2px 0 0 var(--accent), 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ---- Equation: soft highlight on hover ---- */
+.equation {
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+.equation:hover { background: var(--accent-soft); }
+
+/* ---- Table rows: highlight + value pop ---- */
+table.paper-table tbody tr {
+  transition: background 0.2s ease;
+}
+table.paper-table tbody tr:hover { background: var(--accent-soft); }
+table.paper-table td.num { transition: transform 0.2s, color 0.2s; }
+table.paper-table tbody tr:hover td.num {
+  transform: scale(1.06);
+  color: var(--accent);
+  transform-origin: left center;
+}
+
+/* ---- TOC rows: slide + dots fill on hover ---- */
+.toc li {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toc li:hover { transform: translateX(4px); }
+.toc li .dots {
+  transition: border-bottom-color 0.25s;
+}
+.toc li:hover .dots { border-bottom-color: var(--accent); }
+.toc li:hover .page-num { color: var(--accent); }
+
+/* ---- Margin notes: accent slide-in on hover ---- */
+.margin-note {
+  transition: border-color 0.25s, padding-left 0.25s;
+}
+.margin-note:hover {
+  border-color: var(--accent);
+  padding-left: 16px;
+}
+
+/* ---- Citations: gentle scale ---- */
+.cite {
+  display: inline-block;
+  border-radius: 2px;
+  transition: transform 0.15s, background 0.15s;
+}
+.cite:hover { transform: translateY(-1px); }
+
+/* ---- RAG figure stages: lift active block ---- */
+.rag-stage {
+  transition: opacity 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.rag-stage:hover { transform: translateY(-2px); }
+
+/* ---- About page: tag chips lift ---- */
+.about-tag {
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s !important;
+}
+.about-tag:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- About page: links animated underline ---- */
+.about-links a {
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-size: 0% 0.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: color 0.2s, border-color 0.2s,
+    background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.about-links a:hover {
+  background-size: 100% 0.5px;
+  border-color: transparent !important;
+  text-decoration: none;
+}
+
+/* ---- About page: job blocks lift on hover ---- */
+.about-job {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-job:hover { transform: translateX(4px); }
+
+/* ---- About page: availability badge accent pulse ---- */
+.about-avail-date {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.about-avail:hover .about-avail-date { transform: scale(1.06); }
+
+/* ---- Projects: stack-badges lift (same as meta-badge) ---- */
+.stack-badges .meta-badge {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+/* ---- Page transition fade ---- */
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-fade {
+  animation: page-fade-in 0.35s ease-out;
+}
+
+/* ---- Citation hover cards ---- */
+.cite-hover-card {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  background: var(--paper);
+  border: 0.5px solid var(--rule);
+  border-radius: 3px;
+  padding: 12px 16px;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+  pointer-events: auto;
+  max-width: 340px;
+  animation: cite-card-in 0.15s ease-out;
+}
+@keyframes cite-card-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cite-hover-card b { color: var(--ink); }
+.cite-hover-card em { color: var(--ink); }
+
+/* ---- Dark mode image dimming ---- */
+[data-theme="dark"] .figure-frame img,
+[data-theme="dark"] .figure-frame svg,
+[data-theme="dark"] .ct-grid {
+  filter: brightness(0.85) contrast(1.05);
+  transition: filter 0.3s ease;
+}
+
+/* ---- Keyboard nav toast (J/K) ---- */
+.kbd-nav-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 6px 14px;
+  border-radius: 4px;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.kbd-nav-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Custom text selection ---- */
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* ---- Paper grain texture ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] body::after {
+  opacity: 0.04;
+  mix-blend-mode: soft-light;
+}
+
+/* ---- Smooth theme transition ---- */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.4s ease, color 0.4s ease,
+    border-color 0.4s ease, box-shadow 0.3s ease !important;
+  transition-delay: 0s !important;
+}
+
+/* ---- Active TOC section tracking ---- */
+.toc li.toc-active > span:first-child { color: var(--accent); }
+.toc li.toc-active > span:first-child a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.toc li.toc-active .dots { border-bottom-color: var(--accent); }
+.toc li.toc-active .page-num { color: var(--accent); }
+
+/* ---- Anchor flash on navigation ---- */
+@keyframes anchor-flash {
+  0% {
+    background-color: var(--accent-soft);
+    box-shadow: inset 3px 0 0 0 var(--accent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 3px 0 0 0 transparent;
+  }
+}
+h2.sec:target,
+h3.subsec:target,
+h4.subsubsec:target {
+  animation: anchor-flash 1.5s ease-out;
+  border-radius: 2px;
+}
+
+/* ---- Custom cursor: dot + lagging ring ---- */
+@media (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--ink);
+    transition: opacity 0.15s ease, background 0.2s ease,
+      width 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      height 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cursor-dot[data-hover] {
+    width: 11px;
+    height: 11px;
+    background: var(--accent);
+  }
+
+  .cursor-ring {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--ink);
+    transition: opacity 0.2s ease, border-color 0.25s ease,
+      width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cursor-ring[data-hover] {
+    width: 44px;
+    height: 44px;
+    border-color: var(--accent);
+    opacity: 0.65 !important;
+  }
+}
+
+/* ---- Respect reduced motion: disable all of the above ---- */
+@media (pointer: fine) and (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { cursor: auto !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .paper-title,
+  .paper-subtitle,
+  .author-top-row { animation: none; }
+  h2.sec:target, h3.subsec:target, h4.subsubsec:target { animation: none; }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}

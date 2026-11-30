@@ -1,5 +1,5 @@
 export const SITE = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://samarth-suthar.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.samarthai.me",
   name: "Samarth Suthar",
   description: "I build AI agents and retrieval systems that run in production.",
   email: "sutharsamarth16@gmail.com",

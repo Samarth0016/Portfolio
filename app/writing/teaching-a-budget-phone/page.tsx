@@ -1,18 +1,39 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Contact } from "@/components/Contact";
+import { SITE } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Teaching a budget phone to understand commands, offline",
-  description: "From 31% to 98.5% exact match on a 2021 phone, and why I don’t fully trust that number yet.",
-  alternates: { canonical: "/writing/teaching-a-budget-phone" },
-  openGraph: {
-    type: "article",
-    title: "Teaching a budget phone to understand commands, offline",
-    description: "From 31% to 98.5% exact match on a 2021 phone, and why I don’t fully trust that number yet.",
-    url: "/writing/teaching-a-budget-phone",
-    publishedTime: "2026-11-28",
-  },
+const TITLE = "Teaching a budget phone to understand commands, offline";
+const DESCRIPTION = "From 31% to 98.5% exact match on a 2021 phone, and why I don’t fully trust that number yet.";
+const PATH = "/writing/teaching-a-budget-phone";
+const PUBLISHED = "2026-11-28";
+/** Bump on real edits to the post. */
+const MODIFIED = "2026-11-28";
+
+export const metadata = pageMeta({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  type: "article",
+  publishedTime: PUBLISHED,
+});
+
+const POST_URL = `${SITE.url}${PATH}`;
+const blogPosting = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": `${POST_URL}#article`,
+  headline: TITLE,
+  description: DESCRIPTION,
+  datePublished: PUBLISHED,
+  dateModified: MODIFIED,
+  url: POST_URL,
+  mainEntityOfPage: POST_URL,
+  image: `${SITE.url}/opengraph-image`,
+  inLanguage: "en",
+  author: { "@id": `${SITE.url}/#person` },
+  publisher: { "@id": `${SITE.url}/#person` },
+  about: ["On-device LLM inference", "Fine-tuning", "Intent parsing"],
 };
 
 export default function PostPage() {
@@ -22,10 +43,14 @@ export default function PostPage() {
 
 <main id="content">
 <article>
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPosting) }}
+/>
 
 <header className="article-head grid">
 <div className="col-lead">
-<p className="t-meta">28 Nov 2026 · 8 min read · <Link href="/work/tinyintent">TinyIntent</Link></p>
+<p className="t-meta"><time dateTime={PUBLISHED}>28 Nov 2026</time> · 8 min read · <Link href="/work/tinyintent">TinyIntent</Link></p>
 <h1 className="t-name">Teaching a budget phone to understand commands, offline</h1>
 <p className="t-lead">My 2021 budget phone now turns “remind me tomorrow at 9am to call the bank” into a pre-filled calendar entry in about 1.6 seconds, with no internet connection. The model behind it has half a billion parameters and fits in 379 MB.</p>
 </div>

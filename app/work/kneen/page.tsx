@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Contact } from "@/components/Contact";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Kneen",
   description: "A document chat that tracks which parts of your document you’ve never asked about, and suggests the questions you’re missing.",
-  alternates: { canonical: "/work/kneen" },
-  openGraph: {
-    type: "website",
-    title: "Kneen",
-    description: "A document chat that tracks which parts of your document you’ve never asked about, and suggests the questions you’re missing.",
-    url: "/work/kneen",
-  },
-};
+  path: "/work/kneen",
+});
 
 export default function KneenPage() {
   return (

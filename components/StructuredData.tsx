@@ -5,6 +5,7 @@ export function StructuredData() {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${SITE.url}/#person`,
     name: "Samarth Suthar",
     givenName: "Samarth",
     familyName: "Suthar",
@@ -36,10 +37,12 @@ export function StructuredData() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
     name: SITE.name,
     url: SITE.url,
     description: SITE.description,
     inLanguage: "en",
+    publisher: { "@id": `${SITE.url}/#person` },
   };
 
   return (

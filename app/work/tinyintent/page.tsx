@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Contact } from "@/components/Contact";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "TinyIntent",
   description: "A 0.5B model on a budget phone’s CPU turns speech into actions, in an app that cannot reach the network.",
-  alternates: { canonical: "/work/tinyintent" },
-  openGraph: {
-    type: "website",
-    title: "TinyIntent",
-    description: "A 0.5B model on a budget phone’s CPU turns speech into actions, in an app that cannot reach the network.",
-    url: "/work/tinyintent",
-  },
-};
+  path: "/work/tinyintent",
+});
 
 export default function TinyIntentPage() {
   return (

@@ -3,6 +3,8 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SITE } from "@/lib/site";
 import { StructuredData } from "@/components/StructuredData";
 import { HERO_DRAW_ONCE } from "@/lib/hero-draw";
+import { THEME_INIT } from "@/lib/theme";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -58,13 +60,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning: the hero's first-visit script adds a class to <html>.
+    // suppressHydrationWarning: the head scripts set data-theme and the hero's
+    // first-visit class on <html> before React hydrates.
     <html
       lang="en"
       className={`${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <script dangerouslySetInnerHTML={{ __html: HERO_DRAW_ONCE }} />
       </head>
       <body>
@@ -73,6 +77,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a className="skip" href="#content">
             Skip to content
           </a>
+          <div className="page theme-bar">
+            <ThemeToggle />
+          </div>
           {children}
         </div>
       </body>

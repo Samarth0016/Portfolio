@@ -43,3 +43,6 @@ next-env.d.ts
 
 # bundle download (keep design source out of git)
 design_extract/
+
+# assistant notes
+CLAUDE.md

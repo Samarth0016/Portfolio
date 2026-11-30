@@ -1,570 +1,213 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PreprintHeader } from "@/components/PreprintHeader";
-import { MarginNotes } from "@/components/MarginNotes";
-import { MobileToc } from "@/components/MobileToc";
-import { Footnote } from "@/components/Footnote";
-import { RagFigure } from "@/components/RagFigure";
-import { SITE } from "@/lib/site";
+import { Contact } from "@/components/Contact";
+import { Hero } from "@/components/Hero";
 
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "Samarth Suthar — AI/ML Engineer · RAG, Computer Vision, Embedded Intelligence",
-  },
-  description: SITE.description,
   alternates: { canonical: "/" },
-  openGraph: {
-    title:
-      "Samarth Suthar — AI/ML Engineer · RAG, Computer Vision, Embedded Intelligence",
-    description: SITE.description,
-    url: SITE.url,
-    type: "article",
-    publishedTime: "2026-05-19T00:00:00.000Z",
-    authors: ["Samarth Suthar"],
-  },
 };
 
 export default function HomePage() {
   return (
-    <>
-      <PreprintHeader meta="[cs.AI]  19 May 2026" />
-      <main className="page" id="main">
-        <div className="layout">
-          <article className="col-main">
-            <header className="title-block">
-              <h1 className="paper-title">
-                RAG Pipelines, Computer Vision, and the Systems in Between
-              </h1>
-              <p className="paper-subtitle">
-                A working portfolio — shipped code, real metrics, and the
-                thinking behind them.
-              </p>
+    <div className="page page-end">
+<Hero />
 
-              <div className="author-top-row">
-                <div className="author-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <pattern
-                        id="hatch"
-                        patternUnits="userSpaceOnUse"
-                        width="4"
-                        height="4"
-                        patternTransform="rotate(45)"
-                      >
-                        <line
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="4"
-                          stroke="currentColor"
-                          strokeWidth="0.5"
-                          opacity="0.4"
-                        />
-                      </pattern>
-                    </defs>
-                    <circle cx="42" cy="42" r="41" fill="none" stroke="currentColor" strokeWidth="0.5" />
-                    <circle cx="42" cy="42" r="28" fill="url(#hatch)" />
-                    <circle cx="42" cy="42" r="28" fill="none" stroke="currentColor" strokeWidth="0.5" />
-                    <text
-                      x="42"
-                      y="48"
-                      textAnchor="middle"
-                      fontFamily="Crimson Pro, serif"
-                      fontSize="22"
-                      fontWeight="500"
-                      fill="currentColor"
-                      fontStyle="italic"
-                    >
-                      S.S.
-                    </text>
-                  </svg>
-                </div>
+<main id="content">
 
-                <div className="author-info">
-                  <p className="authors">
-                    <span className="author">Samarth Suthar</span>
-                    <span className="dot-sep">·</span>
-                    <span className="corresp">AI/ML Engineer</span>
-                  </p>
-                  <p className="affiliations">
-                    eInfochips (An ARROW Company), AI-Studio Division
-                    <br />
-                    <span style={{ fontStyle: "normal", opacity: 0.7 }}>
-                      Previously · CSIR — Central Road Research Institute
-                    </span>
-                  </p>
+<section className="grid" aria-labelledby="h-work">
+<h2 id="h-work" className="col-label t-label">Work</h2>
+<div className="col-main">
 
-                  <div className="author-meta">
-                    <span className="meta-badge">Jan 2026 — present</span>
-                    <span className="meta-badge">
-                      <a
-                        href="mailto:sutharsamarth16@gmail.com"
-                        style={{ color: "inherit", textDecoration: "none" }}
-                      >
-                        sutharsamarth16@gmail.com
-                      </a>
-                    </span>
-                    <span className="meta-badge doi">
-                      <a
-                        href="https://github.com/Samarth0016"
-                        target="_blank"
-                        rel="noopener"
-                        style={{ color: "inherit", textDecoration: "none" }}
-                      >
-                        github.com/Samarth0016
-                      </a>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </header>
+<div className="row" id="nomaizo">
+<div className="row-text">
+<p className="t-meta">2026 · at eInfochips</p>
+<h3 className="row-name">NomAIzo AI Studio</h3>
+<p className="row-idea">Turns embedded IoT specs into test cases, and every test points back to the passage it came from.</p>
+<p className="t-meta row-stack">FastAPI · PostgreSQL · Redis</p>
+</div>
+<figure className="row-art art">
+<svg viewBox="0 0 360 225" role="img" aria-label="Diagram: an IoT spec is searched two ways, dense and BM25. The results are fused with RRF, agents write a test case, and a dashed line traces each test case back to its source passage in the spec.">
+<text className="d-meta" x="8" y="30">IoT spec</text>
+<rect className="d-node" x="8.5" y="40.5" width="56" height="72"></rect>
+<path className="d-soft" d="M16 54 H56 M16 62 H50 M16 92 H56 M16 100 H46"></path>
+<rect className="d-line" x="14.5" y="70.5" width="44" height="12"></rect>
+<path className="d-line" d="M64 76 C84 76 84 48 102 48"></path>
+<path className="d-line" d="M64 76 C84 76 84 104 102 104"></path>
+<text className="d-text" x="108" y="52">dense</text>
+<text className="d-text" x="108" y="108">BM25</text>
+<path className="d-line" d="M148 48 C164 48 164 76 176 76"></path>
+<path className="d-line" d="M146 104 C164 104 164 76 176 76"></path>
+<text className="d-text" x="182" y="80">RRF</text>
+<path className="d-line" d="M210 76 H222 M217 72.5 L222 76 L217 79.5"></path>
+<text className="d-text" x="226" y="80">agents</text>
+<path className="d-line" d="M270 76 H282 M277 72.5 L282 76 L277 79.5"></path>
+<text className="d-meta" x="288" y="44">test case</text>
+<rect className="d-node" x="288.5" y="52.5" width="58" height="48"></rect>
+<path className="d-soft" d="M296 66 H338 M296 76 H330 M296 86 H334"></path>
+<path className="d-line d-dash" d="M317 101 V164 H36 V118"></path>
+<path className="d-line" d="M32.5 119 L36 114 L39.5 119"></path>
+<text className="d-meta" x="48" y="186">each test cites its source</text>
+</svg>
+</figure>
+</div>
 
-            <section className="abstract" aria-labelledby="abstract-label">
-              <span className="abstract-label" id="abstract-label">
-                Abstract
-              </span>
-              <p>
-                This portfolio documents the work of{" "}
-                <strong>Samarth Suthar</strong>, an AI/ML engineer currently at{" "}
-                <strong>eInfochips AI-Studio</strong> building retrieval-augmented
-                systems for embedded device test generation. The work spans two
-                industrial roles and two shipped projects, each sharing a
-                common thread: LLMs are most useful when they are forced to{" "}
-                <em>retrieve</em> before they speak.
-              </p>
-              <p>
-                Documented here: a hybrid RAG pipeline that lifted engineer
-                accept-rate by{" "}
-                <strong>+34 pp</strong> in production; a renal CT classifier at{" "}
-                <strong>96.4% top-1 accuracy</strong>; a cited document-chat
-                with <strong>0.91 citation precision</strong>; and an
-                OpenCV-based pothole measurement tool at{" "}
-                <strong>8.7% MAPE</strong> (brief required &lt;15%).{" "}
-                <Link href="/projects">Projects</Link> details the full
-                catalogue.{" "}
-                <Link href="/about">About</Link> has the contact card.
-              </p>
-              <div className="keywords">
-                <strong>Keywords —</strong> <code>RAG</code> <code>LLM</code>{" "}
-                <code>pgvector</code> <code>ResNet-50</code>{" "}
-                <code>OpenCV</code> <code>FastAPI</code> <code>Docker</code>{" "}
-                <code>Redis</code> ·{" "}
-                <em>
-                  Categories: <span className="smallcaps">cs.AI, cs.IR, cs.CV</span>
-                </em>
-              </div>
-            </section>
+<div className="row" id="assessment-studio">
+<div className="row-text">
+<p className="t-meta">2026 · at eInfochips</p>
+<h3 className="row-name">Assessment Studio</h3>
+<p className="row-idea">Exams for about 500 colleagues, where the clock runs on the server, not in the browser.</p>
+<p className="t-meta row-stack">FastAPI · Redis · PostgreSQL</p>
+</div>
+<figure className="row-art art">
+<svg viewBox="0 0 360 225" role="img" aria-label="Diagram: book a slot, take a timed exam, auto-grade, certificate. During the exam, Redis keeps the clock on the server, and repeated tab switches in the browser trigger automatic submission.">
+<text className="d-text" x="8" y="64">book</text>
+<path className="d-line" d="M44 60 H64 M59 56.5 L64 60 L59 63.5"></path>
+<text className="d-text" x="72" y="64">timed exam</text>
+<path className="d-line" d="M150 60 H168 M163 56.5 L168 60 L163 63.5"></path>
+<text className="d-text" x="176" y="64">auto-grade</text>
+<path className="d-line" d="M254 60 H270 M265 56.5 L270 60 L265 63.5"></path>
+<text className="d-text" x="278" y="64">certificate</text>
+<path className="d-line" d="M106 74 V164 M106 112 H122 M106 164 H122"></path>
+<text className="d-text" x="130" y="116">Redis keeps the clock</text>
+<text className="d-meta" x="130" y="134">on the server</text>
+<text className="d-text" x="130" y="168">repeat tab switch</text>
+<path className="d-line" d="M254 164 H270 M265 160.5 L270 164 L265 167.5"></path>
+<text className="d-text" x="278" y="168">auto-submit</text>
+<text className="d-meta" x="130" y="186">in the browser</text>
+</svg>
+</figure>
+</div>
 
-            {/* Desktop inline TOC */}
-            <div className="toc">
-              <div className="toc-label">Contents</div>
-              <ol>
-                <li>
-                  <span>1&nbsp;&nbsp;<a href="#sec-1">Who I Am & What I Build</a></span>
-                  <span className="dots" />
-                  <span className="page-num">2</span>
-                </li>
-                <li>
-                  <span>2&nbsp;&nbsp;<a href="#sec-2">Current Work at AI-Studio</a></span>
-                  <span className="dots" />
-                  <span className="page-num">3</span>
-                </li>
-                <li>
-                  <span>3&nbsp;&nbsp;<a href="#sec-3">Methods I Reach For</a></span>
-                  <span className="dots" />
-                  <span className="page-num">5</span>
-                </li>
-                <li>
-                  <span>4&nbsp;&nbsp;<a href="#sec-4">Results at a Glance</a></span>
-                  <span className="dots" />
-                  <span className="page-num">7</span>
-                </li>
-                <li>
-                  <span>5&nbsp;&nbsp;<a href="#sec-5">What I'm Looking For</a></span>
-                  <span className="dots" />
-                  <span className="page-num">8</span>
-                </li>
-                <li>
-                  <span>A&nbsp;&nbsp;<Link href="/projects">Project Catalogue</Link></span>
-                  <span className="dots" />
-                  <span className="page-num">10</span>
-                </li>
-                <li>
-                  <span>B&nbsp;&nbsp;<Link href="/about">About · Contact</Link></span>
-                  <span className="dots" />
-                  <span className="page-num">14</span>
-                </li>
-              </ol>
-            </div>
-            {/* Mobile floating TOC pill */}
-            <MobileToc />
+<Link className="row" href="/work/tinyintent">
+<div className="row-text">
+<p className="t-meta">2026 · independent</p>
+<h3 className="row-name">TinyIntent</h3>
+<p className="row-idea">A 0.5B model on a budget phone’s CPU turns speech into actions, in an app that cannot reach the network.</p>
+<p className="t-meta row-stack">LoRA · llama.cpp · React Native · Kotlin</p>
+</div>
+<figure className="row-art art art-text">
+<p className="say">“remind me tomorrow at 9am<br />to call the bank”</p>
+<svg className="down" viewBox="0 0 10 16" aria-hidden="true"><path d="M5 1 V15 M1.5 11.5 L5 15 L8.5 11.5"></path></svg>
+<div className="json t-meta">
+<span>{"{"}&quot;intent&quot;:<b>&quot;create_reminder&quot;</b>,</span>
+<span className="in1">&quot;entities&quot;:{"{"}&quot;text&quot;:<b>&quot;call the bank&quot;</b>,</span>
+<span className="in2">&quot;date&quot;:<b>&quot;tomorrow&quot;</b>,&quot;time&quot;:<b>&quot;09:00&quot;</b>{"}"}{"}"}</span>
+</div>
+<svg className="down" viewBox="0 0 10 16" aria-hidden="true"><path d="M5 1 V15 M1.5 11.5 L5 15 L8.5 11.5"></path></svg>
+<p className="t-meta">Calendar opens at tomorrow 09:00. You tap Save.</p>
+</figure>
+</Link>
 
-            {/* ============== §1 ============== */}
-            <h2 className="sec" id="sec-1">
-              <span className="section-num">1</span>Who I Am &amp; What I Build
-            </h2>
+<Link className="row" href="/work/kneen">
+<div className="row-text">
+<p className="t-meta">2026 · independent</p>
+<h3 className="row-name">Kneen</h3>
+<p className="row-idea">A document chat that tracks which parts of your document you’ve never asked about, and suggests the questions you’re missing.</p>
+<p className="t-meta row-stack">FastAPI · pgvector · SSE</p>
+</div>
+<figure className="row-art art">
+<svg viewBox="0 0 360 225" role="img" aria-label="Diagram: a document drawn as a grid of chunks. Some chunks are asked about often, some once, and some never. The never-asked chunks are dead zones, and they become suggested questions.">
+<text className="d-meta" x="8" y="36">your document, chunk by chunk</text>
+<path className="d-fill" d="M8 50 h22 v12 h-22 z M36 50 h22 v12 h-22 z M120 50 h22 v12 h-22 z M36 68 h22 v12 h-22 z M64 68 h22 v12 h-22 z M64 86 h22 v12 h-22 z M8 104 h22 v12 h-22 z M92 122 h22 v12 h-22 z M204 122 h22 v12 h-22 z M148 140 h22 v12 h-22 z"></path>
+<path className="d-line" d="M64.5 50.5 h21 v11 h-21 z M92.5 50.5 h21 v11 h-21 z M148.5 50.5 h21 v11 h-21 z M8.5 68.5 h21 v11 h-21 z M92.5 68.5 h21 v11 h-21 z M120.5 68.5 h21 v11 h-21 z M148.5 68.5 h21 v11 h-21 z M8.5 86.5 h21 v11 h-21 z M36.5 86.5 h21 v11 h-21 z M92.5 86.5 h21 v11 h-21 z M204.5 86.5 h21 v11 h-21 z M36.5 104.5 h21 v11 h-21 z M64.5 104.5 h21 v11 h-21 z M92.5 104.5 h21 v11 h-21 z M176.5 104.5 h21 v11 h-21 z M204.5 104.5 h21 v11 h-21 z M8.5 122.5 h21 v11 h-21 z M36.5 122.5 h21 v11 h-21 z M64.5 122.5 h21 v11 h-21 z M120.5 122.5 h21 v11 h-21 z M148.5 122.5 h21 v11 h-21 z M176.5 122.5 h21 v11 h-21 z M64.5 140.5 h21 v11 h-21 z M92.5 140.5 h21 v11 h-21 z M120.5 140.5 h21 v11 h-21 z M176.5 140.5 h21 v11 h-21 z M204.5 140.5 h21 v11 h-21 z"></path>
+<path className="d-soft d-dash" d="M176.5 50.5 h21 v11 h-21 z M204.5 50.5 h21 v11 h-21 z M176.5 68.5 h21 v11 h-21 z M204.5 68.5 h21 v11 h-21 z M120.5 86.5 h21 v11 h-21 z M148.5 86.5 h21 v11 h-21 z M176.5 86.5 h21 v11 h-21 z M120.5 104.5 h21 v11 h-21 z M148.5 104.5 h21 v11 h-21 z M8.5 140.5 h21 v11 h-21 z M36.5 140.5 h21 v11 h-21 z"></path>
+<path className="d-line" d="M230 74 H240"></path>
+<text className="d-meta" x="244" y="78">never asked</text>
+<path className="d-line" d="M256 88 V108 M252.5 103 L256 108 L259.5 103"></path>
+<text className="d-text" x="244" y="128">questions you</text>
+<text className="d-text" x="244" y="146">haven’t asked yet</text>
+<rect className="d-fill" x="8" y="171" width="10" height="10"></rect>
+<text className="d-meta" x="24" y="180">asked often</text>
+<rect className="d-line" x="124.5" y="171.5" width="9" height="9"></rect>
+<text className="d-meta" x="140" y="180">asked</text>
+<rect className="d-soft d-dash" x="196.5" y="171.5" width="9" height="9"></rect>
+<text className="d-meta" x="212" y="180">never asked</text>
+</svg>
+</figure>
+</Link>
 
-            <p className="first-para">
-              I am an AI/ML engineer who builds systems where the interesting
-              problem is not which model to use, but <em>what to show it</em>.
-              Every project in this portfolio has the same skeleton: a retrieval
-              layer that shapes what the model sees, and a guarantee that every
-              output is traceable back to something real.
-            </p>
+<div className="row">
+<div className="row-text">
+<p className="t-meta">2025 · independent</p>
+<h3 className="row-name">Kidnex</h3>
+<p className="row-idea">Classifies a kidney CT scan, then reads the result alongside your history to suggest next steps over time.</p>
+<p className="t-meta row-stack">ResNet-50 · LLM</p>
+</div>
+<figure className="row-art art">
+<svg viewBox="0 0 360 225" role="img" aria-label="Diagram: a CT scan goes through ResNet-50, which picks Normal, Cyst, Tumor or Stone with a confidence score. Past a confidence gate, the result and the user’s history go to an LLM that suggests next steps over time.">
+<text className="d-meta" x="8" y="30">CT scan</text>
+<rect className="d-node" x="8.5" y="40.5" width="48" height="48"></rect>
+<ellipse className="d-soft" cx="24" cy="64" rx="7" ry="11"></ellipse>
+<ellipse className="d-soft" cx="41" cy="64" rx="7" ry="11"></ellipse>
+<path className="d-line" d="M62 64 H78 M73 60.5 L78 64 L73 67.5"></path>
+<text className="d-text" x="84" y="68">ResNet-50</text>
+<path className="d-line" d="M150 64 H166 M161 60.5 L166 64 L161 67.5 M172 38 V96"></path>
+<text className="d-text" x="180" y="46">Normal</text>
+<text className="d-text" x="180" y="62">Cyst</text>
+<text className="d-text" x="180" y="78">Tumor</text>
+<text className="d-text" x="180" y="94">Stone</text>
+<text className="d-meta" x="236" y="68">+ confidence</text>
+<path className="d-line" d="M198 106 V158 M190 128 H206 M194.5 153 L198 158 L201.5 153"></path>
+<text className="d-meta" x="214" y="132">confidence gate</text>
+<text className="d-text" x="84" y="178">history</text>
+<path className="d-line" d="M136 174 H176 M171 170.5 L176 174 L171 177.5"></path>
+<text className="d-text" x="184" y="178">LLM</text>
+<path className="d-line" d="M216 174 H232 M227 170.5 L232 174 L227 177.5"></path>
+<text className="d-text" x="240" y="178">next steps</text>
+<text className="d-meta" x="240" y="196">over time</text>
+</svg>
+</figure>
+</div>
 
-            <p>
-              Right now I am at{" "}
-              <a href="https://www.einfochips.com/ai-studio/" rel="noopener" target="_blank">
-                eInfochips AI-Studio
-              </a>
-              <Footnote
-                n={1}
-                text="eInfochips is a wholly-owned subsidiary of Arrow Electronics, focused on engineering services for connected devices and ASIC design. AI-Studio is their applied AI division."
-              />
-              , where I own the RAG system for embedded device test-case
-              generation — ingesting datasheets, errata, and bug reports to
-              emit candidate test cases in the project's fixture vocabulary.
-              Before that I spent a research stint at{" "}
-              <a href="https://crridom.gov.in" rel="noopener" target="_blank">
-                CSIR–CRRI
-              </a>{" "}
-              building an OpenCV pipeline to measure pothole area from monocular
-              phone imagery
-              <span className="cite">
-                [<a href="#ref-1">1</a>]
-              </span>
-              .
-            </p>
+</div>
+</section>
 
-            <p>
-              Outside of work: 300+ algorithm problems across LeetCode,
-              Codeforces, and GeeksForGeeks — five achievement badges on
-              LeetCode. NPTEL{" "}
-              <em>Python for Data Science</em>, top 2% of national cohort.
-              <Footnote
-                n={2}
-                text="NPTEL Swayam programme, 84% final mark. Certificate available on request."
-              />
-            </p>
+<section className="section grid" aria-labelledby="h-exp">
+<h2 id="h-exp" className="col-label t-label">Experience</h2>
+<ul className="col-main items">
+<li>
+<p className="t-meta">Jan 2026–now</p>
+<p className="item-title">AI Engineer, eInfochips (an Arrow company)</p>
+<p className="item-line">NomAIzo AI Studio and Assessment Studio, end to end.</p>
+</li>
+<li>
+<p className="t-meta">Feb–May 2025</p>
+<p className="item-title">Intern, CSIR-CRRI</p>
+<p className="item-line">Built a Flask service that measures potholes from road images with OpenCV.</p>
+</li>
+</ul>
+</section>
 
-            {/* ============== §2 ============== */}
-            <h2 className="sec" id="sec-2">
-              <span className="section-num">2</span>Current Work at AI-Studio
-            </h2>
+<section className="section grid" aria-labelledby="h-writing">
+<h2 id="h-writing" className="col-label t-label">Writing</h2>
+<div className="col-main row-list--plain">
+<Link className="row" href="/writing/teaching-a-budget-phone">
+<div className="row-text">
+<p className="t-meta">28 Nov 2026 · 8 min read</p>
+<h3 className="row-name">Teaching a budget phone to understand commands, offline</h3>
+<p className="row-idea">From 31% to 98.5% exact match on a 2021 phone, and why I don’t fully trust that number yet.</p>
+</div>
+</Link>
+</div>
+</section>
 
-            <h3 className="subsec">
-              2.1&nbsp;&nbsp;Embedded device test-case generation
-            </h3>
-            <p>
-              Embedded test suites encode tacit knowledge about hardware quirks,
-              timing tolerances, and revision-specific errata that rarely make
-              it into formal requirements. I built a RAG system that ingests
-              that scattered knowledge — datasheets, errata, historical bug
-              reports — and emits candidate test cases in the project's existing
-              fixture vocabulary. Accuracy measured via RAGAS; hyperparameters
-              tuned with Grid Search CV.
-            </p>
+<section className="section">
+<div className="grid facts-group">
+<h2 className="col-label t-label">Education</h2>
+<p className="col-main">B.E. Computer Engineering, Vidush Somany Institute of Technology and Research <span className="t-meta">2022–2026</span></p>
+</div>
+<div className="grid facts-group">
+<h2 className="col-label t-label">Awards</h2>
+<ul className="col-main lines">
+<li>iEnrichLives Innovation Award, eInfochips <span className="t-meta">2026</span></li>
+<li>Top 2% in NPTEL’s Python for Data Science exam</li>
+</ul>
+</div>
+</section>
 
-            <figure className="figure" id="fig-1">
-              <div className="figure-frame">
-                <div className="rag-figure-scroll-wrap">
-                  <RagFigure />
-                </div>
-              </div>
-              <p className="swipe-hint" aria-hidden="true">swipe → to explore pipeline</p>
-              <figcaption className="figure-caption">
-                <strong>Figure 1.</strong> The hybrid-retrieval pipeline used
-                across the production AI-Studio test-case generator and the
-                open-source <em>Kneen</em> document-chat.{" "}
-                <span className="smallcaps">pgvector</span> handles dense
-                recall; <span className="smallcaps">BM25</span> handles lexical
-                recall; Reciprocal-Rank Fusion merges the ranked lists before
-                the LLM is invoked.{" "}
-                <em>Hover or tap any block to read the stage's role.</em>
-              </figcaption>
-            </figure>
+</main>
 
-            <h3 className="subsec">2.2&nbsp;&nbsp;Website test-case RAG</h3>
-            <p>
-              Prior to the embedded work I improved an existing RAG pipeline for
-              web-application test generation. The core finding: chunking is a
-              UX decision. Test engineers want scenario-shaped chunks, not
-              function-shaped ones. Switching the chunking strategy — not the
-              model — lifted engineer accept-rate by{" "}
-              <strong>+34 pp</strong> on the internal benchmark.
-            </p>
-
-            {/* ============== §3 ============== */}
-            <h2 className="sec" id="sec-3">
-              <span className="section-num">3</span>Methods I Reach For
-            </h2>
-
-            <p>
-              Three primitives appear in almost every system I ship. They are
-              worth stating plainly.
-            </p>
-
-            <h3 className="subsec">3.1&nbsp;&nbsp;Reciprocal-Rank Fusion</h3>
-            <p>
-              Given <em>m</em> ranked lists from heterogeneous retrievers
-              (dense, lexical, HyDE), each document <em>d</em> receives a fused
-              score:
-            </p>
-            <div className="equation">
-              <span className="eq-body">
-                RRF(<em>d</em>) ={" "}
-                <span className="eq-bigop">
-                  ∑<span className="lim">i&nbsp;=&nbsp;1..m</span>
-                </span>
-                &nbsp;
-                <span className="eq-frac">
-                  <span className="num">1</span>
-                  <span className="den">
-                    <em>k</em>&nbsp;+&nbsp;rank<sub><em>i</em></sub>(<em>d</em>)
-                  </span>
-                </span>
-              </span>
-              <span className="eq-num">(1)</span>
-            </div>
-            <p>
-              I default to <em>k</em>&nbsp;=&nbsp;60 (TREC original
-              <span className="cite">
-                [<a href="#ref-2">2</a>]
-              </span>
-              ). The constant matters less than the property:{" "}
-              <em>poorly-ranked-but-frequent</em> documents survive;{" "}
-              <em>well-ranked-but-orphaned</em> ones don't get blindly promoted.
-            </p>
-
-            <h3 className="subsec">3.2&nbsp;&nbsp;Confidence-gated classification</h3>
-            <p>
-              The kidney-pathology classifier in <em>Kidnex</em> (ResNet-50,
-              four classes
-              <span className="cite">
-                [<a href="#ref-3">3</a>]
-              </span>
-              ) never returns a label without a calibrated probability. Below a
-              threshold, the patient-facing copy says{" "}
-              <mark>"this scan should be reviewed by a clinician before any action"</mark>{" "}
-              — not as boilerplate, but as a hard control-flow branch.
-            </p>
-
-            <h3 className="subsec">3.3&nbsp;&nbsp;Citations as a first-class output</h3>
-            <p>
-              In <em>Kneen</em>, the streaming API emits{" "}
-              <em>(token, source-anchor)</em> tuples, not bare tokens. The
-              frontend renders each token as a clickable footnote that scrolls
-              the original PDF to the highlighted passage. A missing anchor is a
-              visible tell for hallucination — which makes the system honest by
-              design, not by hope.
-            </p>
-
-            <div className="codebox">
-              <span className="label">Algorithm 1 · Cited streaming response</span>
-              <pre>
-                <span className="keyword">def</span>{" "}
-                <span className="var">stream_answer</span>(query, store):{"\n"}
-                {"    "}
-                <span className="comment"># §3.1 — fuse dense, lexical, HyDE retrievers</span>
-                {"\n"}
-                {"    "}chunks = rrf([{"\n"}
-                {"        "}store.dense_search(query, k=20),{"\n"}
-                {"        "}store.bm25_search(query, k=20),{"\n"}
-                {"        "}store.dense_search(hyde(query), k=10),{"\n"}
-                {"    "}])[:8]{"\n"}
-                {"\n"}
-                {"    "}
-                <span className="comment">
-                  # §3.3 — every token carries its evidence anchor
-                </span>
-                {"\n"}
-                {"    "}
-                <span className="keyword">for</span> tok, src{" "}
-                <span className="keyword">in</span> llm.stream(prompt(query, chunks)):
-                {"\n"}
-                {"        "}
-                <span className="keyword">yield</span> SSE(tok, citation=src.page_anchor)
-              </pre>
-            </div>
-
-            {/* ============== §4 ============== */}
-            <h2 className="sec" id="sec-4">
-              <span className="section-num">4</span>Results at a Glance
-            </h2>
-
-            <table className="paper-table">
-              <thead>
-                <tr>
-                  <th>System</th>
-                  <th>Stack</th>
-                  <th>Metric</th>
-                  <th>Value</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-label="System"><em>Kidnex</em> — renal CT triage</td>
-                  <td data-label="Stack">ResNet-50, LLM, Flask</td>
-                  <td data-label="Metric">top-1 acc., 4-class</td>
-                  <td data-label="Value" className="num">96.4%</td>
-                  <td data-label="Status">research</td>
-                </tr>
-                <tr>
-                  <td data-label="System"><em>Kneen</em> — cited doc-chat</td>
-                  <td data-label="Stack">FastAPI, pgvector, React</td>
-                  <td data-label="Metric">citation precision*</td>
-                  <td data-label="Value" className="num">0.91</td>
-                  <td data-label="Status">open source</td>
-                </tr>
-                <tr>
-                  <td data-label="System">Pothole measurement</td>
-                  <td data-label="Stack">Flask, OpenCV</td>
-                  <td data-label="Metric">area MAPE, n=120</td>
-                  <td data-label="Value" className="num">8.7%</td>
-                  <td data-label="Status">CSIR intern</td>
-                </tr>
-                <tr>
-                  <td data-label="System">AI-Studio test-case RAG</td>
-                  <td data-label="Stack">internal, Redis, Docker</td>
-                  <td data-label="Metric">engineer-accept rate</td>
-                  <td data-label="Value" className="num">+34&nbsp;pp</td>
-                  <td data-label="Status">production</td>
-                </tr>
-              </tbody>
-              <caption>
-                <strong>Table 1.</strong> Headline metrics across four shipped
-                systems. *Citation precision = fraction of generated claims for
-                which the cited span actually entails the claim, hand-graded on
-                n=200 query-document pairs.
-              </caption>
-            </table>
-
-            {/* ============== §5 ============== */}
-            <h2 className="sec" id="sec-5">
-              <span className="section-num">5</span>What I&apos;m Looking For
-            </h2>
-            <p>
-              Every time I've tried to make a model <em>cleverer</em>, the
-              gains were marginal. Every time I changed{" "}
-              <em>what it looked at</em>, the gains were large. I want to keep
-              working on that second problem — retrieval substrate, chunking
-              strategy, evidence surfacing — in production, at scale, in domains
-              where wrong answers have real consequences.
-            </p>
-            <p>
-              I'm looking for roles in{" "}
-              <strong>Applied AI / ML Engineering</strong>, with a preference
-              for teams shipping production-grade RAG, retrieval, or
-              computer-vision systems. Available for full-time from{" "}
-              <strong>June 2026</strong>. Contact card is in{" "}
-              <Link href="/about">About</Link>.
-            </p>
-
-            <section className="refs" aria-labelledby="refs-heading">
-              <h2
-                className="sec"
-                id="refs-heading"
-                style={{ margin: 0, border: "none", fontSize: 20 }}
-              >
-                <span className="section-num">§</span>References
-              </h2>
-              <details className="refs-collapse" open>
-                <summary>References</summary>
-                <ol>
-                  <li id="ref-1">
-                    <b>Suthar, S.</b>{" "}
-                    <em>
-                      A monocular pothole measurement pipeline using
-                      contour-based segmentation.
-                    </em>{" "}
-                    Internship report, CSIR — Central Road Research Institute,
-                    May 2025.
-                  </li>
-                  <li id="ref-2">
-                    Cormack, G.&nbsp;V., Clarke, C.&nbsp;L.&nbsp;A., &amp;
-                    Büttcher, S.{" "}
-                    <em>
-                      Reciprocal rank fusion outperforms Condorcet and
-                      individual rank learning methods.
-                    </em>{" "}
-                    SIGIR &apos;09, pp. 758–759.
-                  </li>
-                  <li id="ref-3">
-                    He, K., Zhang, X., Ren, S., &amp; Sun, J.{" "}
-                    <em>Deep residual learning for image recognition.</em> CVPR
-                    2016.
-                  </li>
-                  <li id="ref-4">
-                    Gao, L., Ma, X., Lin, J., &amp; Callan, J.{" "}
-                    <em>
-                      Precise zero-shot dense retrieval without relevance
-                      labels.
-                    </em>{" "}
-                    ACL 2023.
-                  </li>
-                </ol>
-              </details>
-            </section>
-
-            <footer className="page-footer">
-              <span>Samarth · Portfolio · 2026</span>
-              <span>Page&nbsp;1&nbsp;/&nbsp;3</span>
-            </footer>
-          </article>
-
-          <MarginNotes
-            notes={[
-              {
-                label: "Format note",
-                body: (
-                  <>
-                    Written as a preprint — the format I read most. Margin notes
-                    are asides; hover any superscript for footnotes.
-                  </>
-                ),
-              },
-              {
-                label: "Current status",
-                body: (
-                  <>
-                    Employed at eInfochips AI-Studio · Jan 2026 — present.
-                    Open to full-time roles from June 2026.
-                  </>
-                ),
-              },
-              {
-                label: "Code",
-                body: (
-                  <>
-                    Source on{" "}
-                    <a
-                      href="https://github.com/Samarth0016"
-                      rel="noopener"
-                      target="_blank"
-                    >
-                      github.com/Samarth0016
-                    </a>
-                    . <em>Kneen</em> is fully open-source.{" "}
-                    <em>Kidnex</em> weights gated pending IRB clarification.
-                  </>
-                ),
-              },
-              {
-                label: "Reproducibility",
-                body: (
-                  <>
-                    Hover Figure 1 to inspect the pipeline. Equation (1) is the
-                    same RRF formulation used in production at eInfochips —{" "}
-                    <em>k</em>&nbsp;=&nbsp;60.
-                  </>
-                ),
-              },
-            ]}
-          />
-        </div>
-      </main>
-    </>
+<Contact />
+    </div>
   );
 }

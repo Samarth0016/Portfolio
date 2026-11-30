@@ -4,19 +4,12 @@ import { SITE } from "@/lib/site";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
-    short_name: "Suthar, S.",
+    short_name: SITE.name,
     description: SITE.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#fbfaf6",
-    theme_color: "#fbfaf6",
-    icons: [
-      {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        purpose: "any",
-      },
-    ],
+    background_color: "#F5F4F0",
+    theme_color: "#F5F4F0",
+    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };
 }

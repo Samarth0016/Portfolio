@@ -2,7 +2,7 @@
   "name": "samarth-suthar-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "arXiv-style preprint portfolio for Samarth Suthar — RAG, LLMs, medical CV.",
+  "description": "Portfolio of Samarth Suthar, AI engineer: agents and retrieval systems in production.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

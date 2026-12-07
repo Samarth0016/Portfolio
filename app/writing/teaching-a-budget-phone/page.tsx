@@ -59,7 +59,12 @@ export default function PostPage() {
 <div className="article-section grid">
 <div className="col-main article-body">
 <p>Out of the box, the same model got only 31% of my test commands exactly right. After fine-tuning it on 7,210 generated examples, it gets <strong>98.5%</strong> right on the phone. This post covers how I got there, what the phone taught me about running an LLM on a cheap CPU, and why I don’t fully trust that 98.5% yet.</p>
-<p>The code is on GitHub: <a href="https://github.com/Samarth0016/tinyintent" target="_blank" rel="noopener">Samarth0016/tinyintent<svg className="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"></path></svg></a>.</p>
+<p>Everything is public:</p>
+<ul>
+<li><strong>Android app:</strong> <a href="https://github.com/Samarth0016/tinyintent-product" target="_blank" rel="noopener">Samarth0016/tinyintent-product<svg className="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"></path></svg></a></li>
+<li><strong>Fine-tuning and eval code:</strong> <a href="https://github.com/Samarth0016/tinyintent" target="_blank" rel="noopener">Samarth0016/tinyintent<svg className="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"></path></svg></a></li>
+<li><strong>Model (GGUF + LoRA):</strong> <a href="https://huggingface.co/semitune/tinyintent-qwen2.5-0.5b" target="_blank" rel="noopener">semitune/tinyintent-qwen2.5-0.5b<svg className="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"></path></svg></a> on Hugging Face</li>
+</ul>
 </div>
 </div>
 

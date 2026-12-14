@@ -140,8 +140,8 @@ export default function PostPage() {
 <div className="col-main article-body">
 <p>Not far enough. I started with off-the-shelf instruct models: a long system prompt listing every intent and its entities, plus 12 worked examples. That prompt is about 1,200 tokens. llama.cpp caches it, so each command only pays for its own new tokens.</p>
 <p>On my first test set of 131 English commands, run on the phone:</p>
-<div className="table-wrap">
-<table className="data data--wide">
+<div className="table-wrap" tabIndex={0} role="region" aria-label="Prompting results by model">
+<table className="data data--wide data--drop-size">
 <thead><tr><th scope="col">Model</th><th scope="col" className="num">Size</th><th scope="col" className="num">Exact match</th><th scope="col" className="num">Intent accuracy</th><th scope="col" className="num">Median latency</th></tr></thead>
 <tbody>
 <tr><td>Qwen2.5-1.5B</td><td className="num">1,066 MB</td><td className="num">61.1%</td><td className="num">87.8%</td><td className="num">10.9 s</td></tr>
@@ -299,7 +299,7 @@ export default function PostPage() {
 </figure>
 
 <p>The split by test set shows where the remaining errors are:</p>
-<div className="table-wrap">
+<div className="table-wrap" tabIndex={0} role="region" aria-label="Fine-tuned results by test set">
 <table className="data data--wide">
 <thead><tr><th scope="col">Model</th><th scope="col" className="num">Test v1 (131)</th><th scope="col" className="num">Test hard (211)</th><th scope="col" className="num">Intent accuracy</th><th scope="col" className="num">95th-percentile latency</th></tr></thead>
 <tbody>

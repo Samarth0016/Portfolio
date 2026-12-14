@@ -1,18 +1,28 @@
 import { FORMULA_FULL, FORMULA_SHORT } from "./formula-paths";
 
-/** One cosine period every `period` px, with the peak (cos 0 = 1) at `peakX`. */
-function wave(width: number, height: number, amp: number, peakX: number, period: number, step: number) {
-  const mid = height / 2;
+/**
+ * The curve: y = base - amp * cos(2π (x - cx) / period), drawn in CSS pixels.
+ * Its centre cx is pinned to the formula's centre (see --fc in globals.css), so
+ * a crest (cos 0 = 1) sits right under the formula. base is chosen so that
+ * crest still clears the formula's bottom edge: the wave runs below the
+ * formula at every width and never crosses it.
+ */
+function wave(width: number, base: number, amp: number, cx: number, period: number, step: number) {
   const parts: string[] = [];
   for (let x = 0; x <= width; x += step) {
-    const y = mid - amp * Math.cos((2 * Math.PI * (x - peakX)) / period);
+    const y = base - amp * Math.cos((2 * Math.PI * (x - cx)) / period);
     parts.push(`${x === 0 ? "M" : "L"}${x} ${y.toFixed(2)}`);
   }
   return parts.join(" ");
 }
 
-const WAVE_WIDE = wave(1440, 160, 60, 446, 880, 4);
-const WAVE_NARROW = wave(390, 120, 44, 24, 520, 2);
+// Wide: 4000 x 320. The band's middle is y = 160 and the formula's centre x = 2000.
+// The formula's bottom edge is 51 px below the middle, so the crest
+// (263 - 34 = 229, 69 px below the middle) clears it by 18 px.
+const WAVE_WIDE = wave(4000, 263, 34, 2000, 880, 4);
+// Narrow: 2000 x 240, middle y = 120, centre x = 1000. The short formula's
+// bottom is 34.5 px below the middle; the crest (170.5) clears it by 16 px.
+const WAVE_NARROW = wave(2000, 190.5, 20, 1000, 360, 2);
 
 const FULL_ALT =
   "Cosine similarity: cos theta equals A dot B over the length of A times the length of B, which equals the sum of A i times B i over the square root of the sum of A i squared times the square root of the sum of B i squared.";
@@ -37,22 +47,19 @@ export function Hero() {
       <div className="hero-math grid">
         <svg
           className="hero-curve hero-curve--wide"
-          viewBox="0 0 1440 160"
-          preserveAspectRatio="none"
+          viewBox="0 0 4000 320"
           aria-hidden="true"
         >
           <path d={WAVE_WIDE}></path>
-          <rect className="hero-cover" x="0" y="0" width="1440" height="160"></rect>
         </svg>
         <svg
           className="hero-curve hero-curve--narrow"
-          viewBox="0 0 390 120"
-          preserveAspectRatio="none"
+          viewBox="0 0 2000 240"
           aria-hidden="true"
         >
           <path d={WAVE_NARROW}></path>
-          <rect className="hero-cover" x="0" y="0" width="390" height="120"></rect>
         </svg>
+        <div className="hero-cover" aria-hidden="true"></div>
         <figure className="col-main">
           <svg className="hero-formula hero-formula--full" viewBox={FORMULA_FULL.viewBox} role="img" aria-label={FULL_ALT}>
             <path d={FORMULA_FULL.d}></path>

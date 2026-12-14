@@ -33,15 +33,15 @@ export default function HomePage() {
 <rect className="d-line" x="14.5" y="70.5" width="44" height="12"></rect>
 <path className="d-line" d="M64 76 C84 76 84 48 102 48"></path>
 <path className="d-line" d="M64 76 C84 76 84 104 102 104"></path>
-<text className="d-text" x="108" y="52">dense</text>
-<text className="d-text" x="108" y="108">BM25</text>
+<text className="d-text" x="105" y="52">dense</text>
+<text className="d-text" x="105" y="108">BM25</text>
 <path className="d-line" d="M148 48 C164 48 164 76 176 76"></path>
 <path className="d-line" d="M146 104 C164 104 164 76 176 76"></path>
 <text className="d-text" x="182" y="80">RRF</text>
-<path className="d-line" d="M210 76 H222 M217 72.5 L222 76 L217 79.5"></path>
-<text className="d-text" x="226" y="80">agents</text>
-<path className="d-line" d="M270 76 H282 M277 72.5 L282 76 L277 79.5"></path>
-<text className="d-meta" x="288" y="44">test case</text>
+<path className="d-line" d="M212 76 H223 M218 72.5 L223 76 L218 79.5"></path>
+<text className="d-text" x="227" y="80">agents</text>
+<path className="d-line" d="M273 76 H284 M279 72.5 L284 76 L279 79.5"></path>
+<text className="d-meta" x="317.5" y="44" textAnchor="middle">test case</text>
 <rect className="d-node" x="288.5" y="52.5" width="58" height="48"></rect>
 <path className="d-soft" d="M296 66 H338 M296 76 H330 M296 86 H334"></path>
 <path className="d-line d-dash" d="M317 101 V164 H36 V118"></path>
@@ -140,8 +140,8 @@ export default function HomePage() {
 <ellipse className="d-soft" cx="24" cy="64" rx="7" ry="11"></ellipse>
 <ellipse className="d-soft" cx="41" cy="64" rx="7" ry="11"></ellipse>
 <path className="d-line" d="M62 64 H78 M73 60.5 L78 64 L73 67.5"></path>
-<text className="d-text" x="84" y="68">ResNet-50</text>
-<path className="d-line" d="M150 64 H166 M161 60.5 L166 64 L161 67.5 M172 38 V96"></path>
+<text className="d-text" x="82" y="68">ResNet-50</text>
+<path className="d-line" d="M154 64 H167 M162 60.5 L167 64 L162 67.5 M172 38 V96"></path>
 <text className="d-text" x="180" y="46">Normal</text>
 <text className="d-text" x="180" y="62">Cyst</text>
 <text className="d-text" x="180" y="78">Tumor</text>

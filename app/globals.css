@@ -13,6 +13,7 @@
   --ink: #1C1B19;           /* primary text · 15.6:1 on paper */
   --ink-2: #67655F;         /* secondary text · 5.3:1 */
   --ink-3: #A9A69E;         /* underlines, minor diagram strokes · never text */
+  --ink-soft: #8D8A82;      /* .d-soft strokes that carry meaning · 3.1:1 */
   --hairline: #E3E1DB;      /* the one rule, between list rows */
   --accent: #4D6A3E;        /* moss · link hover, focus ring, "copied" · 5.5:1 */
   --accent-press: #3A5030;  /* pressed link */
@@ -25,6 +26,7 @@
   --ink: #E8E6E1;           /* 15.0:1 */
   --ink-2: #9C9A93;         /* 6.7:1 */
   --ink-3: #5E5C56;
+  --ink-soft: #65635D;      /* 3.1:1 */
   --hairline: #2A2925;
   --accent: #A3B88C;        /* 8.7:1 */
   --accent-press: #8BA175;
@@ -38,6 +40,7 @@
     --ink: #E8E6E1;
     --ink-2: #9C9A93;
     --ink-3: #5E5C56;
+    --ink-soft: #65635D;
     --hairline: #2A2925;
     --accent: #A3B88C;
     --accent-press: #8BA175;
@@ -102,6 +105,8 @@ html, body { margin: 0; background: var(--paper); }
 .site {
   container: site / inline-size;
   position: relative;
+  overflow-x: hidden;       /* fallback for browsers without clip */
+  overflow-x: clip;         /* the hero curve runs past the viewport edges */
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
@@ -152,7 +157,7 @@ html, body { margin: 0; background: var(--paper); }
 .site a:visited { text-decoration-color: var(--ink-3); }
 .site a:hover { color: var(--accent); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .site a:active { color: var(--accent-press); }
-.site a:focus-visible, .site button:focus-visible {
+.site a:focus-visible, .site button:focus-visible, .table-wrap:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-1);
@@ -185,26 +190,37 @@ html, body { margin: 0; background: var(--paper); }
 .hero .t-lead { margin-top: var(--space-5); max-width: 34ch; }
 .hero .t-lead + .t-lead { margin-top: 0; max-width: var(--measure); color: var(--ink-2); }
 
-/* The band: the cosine-similarity formula on the content edge, one curve
-   edge to edge behind it. The formula is outlines with fill: currentColor. */
-.hero-math { position: relative; margin-top: auto; padding-block: var(--space-6); }
+/* The band: the cosine-similarity formula on the content edge, and one cosine
+   valley under it that rises to both screen edges. The formula is outlines
+   with fill: currentColor. --fc is the formula's centre, measured from the
+   band's left edge; the curve's own centre is pinned to it. */
+.hero-math {
+  position: relative; margin-top: auto; padding-block: var(--space-6);
+  --fw: min(600px, (100% + var(--gutter)) * 0.75 - var(--gutter));
+  --fc: calc((100% + var(--gutter)) * 0.25 + var(--fw) / 2);
+}
 .hero-math figure { position: relative; z-index: 1; margin: 0; color: var(--ink-2); }
 .hero-formula { display: block; height: auto; overflow: visible; fill: currentColor; }
 .hero-formula--full { width: min(600px, 100%); aspect-ratio: 841.06 / 143.39; }
 .hero-formula--short { display: none; width: min(260px, 100%); aspect-ratio: 316.46 / 84.43; }
 
 .hero-curve {
-  position: absolute; top: 50%; left: calc(50% - 50cqi);
-  width: 100cqi; height: 160px; transform: translateY(-50%);
+  position: absolute; top: 50%; left: calc(var(--fc) - 2000px);
+  width: 4000px; height: 320px; margin-top: -160px;
   overflow: visible; pointer-events: none;
 }
 .hero-curve--narrow { display: none; }
 .hero-curve path { fill: none; stroke: var(--ink-3); stroke-width: 1.25; opacity: 0.7; vector-effect: non-scaling-stroke; }
 
-/* One-time draw: a paper-coloured cover slides off the curve, left to right.
-   Transform only. components/Hero.tsx adds .is-drawing to <html> on the first
-   visit only, and never for reduced motion. */
-.hero-cover { display: none; fill: var(--paper); transform-box: fill-box; }
+/* One-time draw: a paper-coloured cover, as wide as the screen, slides off the
+   curve left to right. It sits under the formula (z-index 1). Transform only.
+   lib/hero-draw.ts adds .is-drawing to <html> on the first visit only, and
+   never for reduced motion. */
+.hero-cover {
+  display: none; position: absolute; top: 50%; left: calc(50% - 50cqi);
+  width: 100cqi; height: 320px; margin-top: -160px;
+  background: var(--paper); pointer-events: none;
+}
 .is-drawing .hero-cover { display: block; animation: hero-draw 700ms var(--ease) 150ms both; }
 @keyframes hero-draw {
   from { transform: translateX(0); }
@@ -256,7 +272,7 @@ a.row:active .row-name { color: var(--accent-press); }
 .only-narrow { display: none; }
 
 .d-line { fill: none; stroke: var(--ink); stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.d-soft { fill: none; stroke: var(--ink-3); stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.d-soft { fill: none; stroke: var(--ink-soft); stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .d-dash { stroke-dasharray: 3 4; }
 .d-node { fill: var(--paper); stroke: var(--ink); stroke-width: var(--stroke); vector-effect: non-scaling-stroke; }
 .d-fill { fill: var(--ink); stroke: none; }
@@ -272,9 +288,10 @@ a.row:active .row-name { color: var(--accent-press); }
 .item-line { color: var(--ink-2); max-width: var(--measure); }
 .facts-group + .facts-group { margin-top: var(--space-7); }
 .lines li + li { margin-top: var(--space-3); }
-.lines .t-meta { margin-left: var(--space-2); }
 
 .links li { display: flex; align-items: center; min-height: var(--target); }
+/* Inline vertical padding grows the hit area to 44px without moving the line. */
+.links a { padding-block: calc((var(--target) - 1.5em) / 2); }
 /* Theme switch: a quiet text button, top right, on the content edge */
 .theme-bar {
   position: absolute; top: var(--space-7); left: 0; right: 0; z-index: 1;
@@ -353,7 +370,17 @@ a.row:active .row-name { color: var(--accent-press); }
   font-family: var(--font-mono); font-size: var(--text-1); color: var(--ink-2);
 }
 .article-body figcaption { margin-top: var(--space-3); max-width: var(--measure); }
-.table-wrap { overflow-x: auto; }
+.table-wrap {
+  overflow-x: auto;
+  /* Scroll cue: a soft edge shows on whichever side has more table.
+     The paper covers scroll with the content and hide the edge at each end. */
+  background:
+    linear-gradient(to right, var(--paper) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 30%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 14%, transparent), transparent) left / 16px 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--ink) 14%, transparent), transparent) right / 16px 100% no-repeat scroll;
+  background-color: var(--paper);
+}
 .data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data th {
   text-align: left; vertical-align: bottom; padding: 0 var(--space-5) var(--space-3) 0;
@@ -363,6 +390,15 @@ a.row:active .row-name { color: var(--accent-press); }
 .data .num { text-align: right; white-space: nowrap; }
 .data th:last-child, .data td:last-child { padding-right: 0; }
 .data--wide { min-width: 600px; }
+@container site (max-width: 599px) {
+  /* Drop the Size column on phones so the scores fit without scrolling. */
+  .data--drop-size { min-width: 0; }
+  .data--drop-size :is(th, td):nth-child(2) { display: none; }
+  .data--drop-size th { padding-right: var(--space-4); }
+  .data--drop-size th.num { white-space: normal; }
+  .data--drop-size td { padding-right: var(--space-4); }
+  .data--drop-size td:first-child { white-space: nowrap; }
+}
 
 /* ---- Responsive: same content, same order, same rhythm ---------------- */
 @container site (max-width: 1023px) {
@@ -380,13 +416,16 @@ a.row:active .row-name { color: var(--accent-press); }
   .hero-formula--full { display: none; }
   .hero-formula--short { display: block; }
   .hero-curve--wide { display: none; }
-  .hero-curve--narrow { display: block; height: 120px; }
+  .hero-math { --fc: calc(min(260px, 100%) / 2); }
+  .hero-curve--narrow { display: block; left: calc(var(--fc) - 1000px); width: 2000px; height: 240px; margin-top: -120px; }
   .detail-head { padding-top: var(--space-9); }
   .facts { grid-template-columns: 96px minmax(0, 1fr); }
   .facts dt { grid-column: 1; }
   .facts dd { grid-column: 2; }
   .only-wide { display: none; }
   .only-narrow { display: block; }
+  /* Diagrams scale down on phones; start larger so labels land at 12px or more. */
+  .d-text, .d-meta { font-size: 14px; }
   .results, .results tbody, .results tr, .results th, .results td { display: block; }
   .results th { padding-bottom: var(--space-1); }
   .results td { padding-top: 0; padding-bottom: var(--space-1); }
